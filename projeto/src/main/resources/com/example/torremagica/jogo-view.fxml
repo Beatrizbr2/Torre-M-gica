@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Importações de espaçamento, controlos e contentores de layout JavaFX -->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Vista principal do ecrã de jogo ligada ao JogoController -->
+<!-- StackPane na raiz para permitir sobrepor modais (como o livro de regras ou a loja) -->
+<StackPane fx:id="raiz" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.torremagica.controlador.JogoController">
+    <BorderPane styleClass="fundo">
+
+        <!-- Barra superior: estado do herói, progressão na torre, vidas e pontuações -->
+        <top>
+            <HBox alignment="CENTER_LEFT" spacing="22.0" styleClass="barra-topo">
+                <padding>
+                    <Insets bottom="12.0" left="20.0" right="20.0" top="12.0"/>
+                </padding>
+                <VBox styleClass="stat">
+                    <Label styleClass="stat-titulo" text="HERÓI"/>
+                    <Label fx:id="lblJogador" styleClass="stat-valor"/>
+                </VBox>
+                <VBox styleClass="stat">
+                    <Label styleClass="stat-titulo" text="DIFICULDADE"/>
+                    <Label fx:id="lblDificuldade" styleClass="stat-valor"/>
+                </VBox>
+                <VBox styleClass="stat">
+                    <Label styleClass="stat-titulo" text="ANDAR"/>
+                    <Label fx:id="lblAndar" styleClass="stat-valor"/>
+                    <Label fx:id="lblZona" styleClass="stat-pequeno"/>
+                </VBox>
+                <VBox styleClass="stat">
+                    <Label styleClass="stat-titulo" text="VIDAS"/>
+                    <Label fx:id="lblVidas" styleClass="stat-valor"/>
+                </VBox>
+                <!-- Barra/indicador visual de vida preenchido dinamicamente no controlador -->
+                <VBox spacing="4.0" styleClass="stat">
+                    <Label styleClass="stat-titulo" text="VIDA"/>
+                    <StackPane fx:id="contentorVida" alignment="CENTER_LEFT"/>
+                    <Label fx:id="lblVida" styleClass="stat-pequeno"/>
+                </VBox>
+                <!-- Empurra os indicadores de pontos para a extremidade direita -->
+                <Region HBox.hgrow="ALWAYS"/>
+                <VBox alignment="CENTER_RIGHT" styleClass="stat">
+                    <Label styleClass="stat-titulo" text="PARA GASTAR"/>
+                    <Label fx:id="lblCarteira" styleClass="stat-valor"/>
+                </VBox>
+                <VBox alignment="CENTER_RIGHT" styleClass="stat">
+                    <Label styleClass="stat-titulo" text="PONTUAÇÃO"/>
+                    <Label fx:id="lblPontuacao" styleClass="stat-valor, pontuacao"/>
+                </VBox>
+                <VBox alignment="CENTER_RIGHT" styleClass="stat">
+                    <Label styleClass="stat-titulo" text="PONTUAÇÃO MÁXIMA"/>
+                    <Label fx:id="lblRecorde" styleClass="stat-valor, pontuacao"/>
+                </VBox>
+            </HBox>
+        </top>
+
+        <!-- Coluna esquerda: contentor onde é montada a TorreView animada -->
+        <left>
+            <VBox alignment="TOP_CENTER" spacing="8.0">
+                <padding>
+                    <Insets bottom="16.0" left="20.0" top="16.0"/>
+                </padding>
+                <Label styleClass="etiqueta" text="A TORRE"/>
+                <StackPane fx:id="contentorTorre" styleClass="painel-torre"/>
+            </VBox>
+        </left>
+
+        <!-- Área central: cartão da carta, dado, botões de turno, escolhas contextuais e feedback -->
+        <center>
+            <VBox alignment="CENTER" spacing="22.0">
+                <padding>
+                    <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+                </padding>
+                <HBox alignment="CENTER" spacing="40.0">
+                    <!-- Cartão da carta ativa (começa estilizado como verso até tirar carta) -->
+                    <VBox fx:id="painelCarta" alignment="CENTER" minHeight="380.0" minWidth="250.0"
+                          maxHeight="380.0" maxWidth="250.0" spacing="8.0" styleClass="carta, carta-verso">
+                        <padding>
+                            <Insets bottom="18.0" left="18.0" right="18.0" top="18.0"/>
+                        </padding>
+                        <Label fx:id="lblTipoCarta" styleClass="carta-tipo"/>
+                        <StackPane fx:id="contentorIlustracao" minHeight="125.0" maxHeight="125.0"
+                                   styleClass="carta-moldura"/>
+                        <Label fx:id="lblNomeCarta" styleClass="carta-nome" wrapText="true"/>
+                        <Label fx:id="lblDescricaoCarta" styleClass="carta-descricao" wrapText="true"/>
+                        <Region VBox.vgrow="ALWAYS"/>
+                        <Label fx:id="lblDetalhesCarta" styleClass="carta-detalhes" wrapText="true"/>
+                    </VBox>
+
+                    <!-- Painel do dado, ações principais do turno e efeitos ativos -->
+                    <VBox alignment="CENTER" spacing="16.0">
+                        <Label styleClass="etiqueta" text="DADO"/>
+                        <StackPane fx:id="contentorDado"/>
+                        <Button fx:id="btnTirarCarta" maxWidth="Infinity" onAction="#onTirarCarta"
+                                styleClass="botao-acao" text="1. Tirar carta"/>
+                        <Button fx:id="btnLancarDado" maxWidth="Infinity" onAction="#onLancarDado"
+                                styleClass="botao-acao" text="2. Lançar dado"/>
+                        <!-- Mostra bênçãos temporárias e efeitos ativos da habilidade do herói -->
+                        <Label fx:id="lblEfeitos" maxWidth="210.0" styleClass="texto-secundario" wrapText="true"/>
+                    </VBox>
+                </HBox>
+                <!-- Secção oculta por omissão; ativada quando a carta exige uma escolha do jogador -->
+                <VBox fx:id="caixaEscolha" alignment="CENTER" managed="false" spacing="8.0" visible="false">
+                    <Label fx:id="lblPergunta" styleClass="etiqueta" wrapText="true"/>
+                    <HBox fx:id="caixaOpcoes" alignment="CENTER" spacing="12.0"/>
+                </VBox>
+                <!-- Mensagem de estado e resultado da jogada atual -->
+                <Label fx:id="lblMensagem" alignment="CENTER" maxWidth="620.0" styleClass="mensagem" wrapText="true"/>
+            </VBox>
+        </center>
+
+        <!-- Coluna direita: registo cronológico das jogadas realizadas na partida -->
+        <right>
+            <VBox spacing="8.0" prefWidth="250.0">
+                <padding>
+                    <Insets bottom="20.0" right="20.0" top="20.0"/>
+                </padding>
+                <Label styleClass="etiqueta" text="HISTÓRICO"/>
+                <VBox fx:id="caixaHistorico" spacing="2.0" styleClass="historico" VBox.vgrow="ALWAYS">
+                    <padding>
+                        <Insets bottom="6.0" left="6.0" right="6.0" top="6.0"/>
+                    </padding>
+                </VBox>
+            </VBox>
+        </right>
+
+        <!-- Barra inferior: atalhos gerais para regras, reinício ou regresso ao menu -->
+        <bottom>
+            <HBox alignment="CENTER_RIGHT" spacing="12.0" styleClass="barra-fundo">
+                <padding>
+                    <Insets bottom="12.0" left="20.0" right="20.0" top="12.0"/>
+                </padding>
+                <Button onAction="#onRegras" styleClass="botao-secundario" text="Regras"/>
+                <Button onAction="#onNovaPartida" styleClass="botao-secundario" text="Nova partida"/>
+                <Button onAction="#onMenu" styleClass="botao-secundario" text="Menu principal"/>
+            </HBox>
+        </bottom>
+    </BorderPane>
+</StackPane>

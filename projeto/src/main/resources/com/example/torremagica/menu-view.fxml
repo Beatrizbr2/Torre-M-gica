@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- Importações de espaçamento, controlos de formulário e contentores de layout JavaFX -->
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Vista inicial do menu ligada ao MenuController com cenário animado, formulário de início e saída -->
+<StackPane fx:id="raiz" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.torremagica.controlador.MenuController">
+
+    <!-- Contentor do fundo animado (MenuFundoView) injetado em tempo de execução pelo controlador -->
+    <StackPane fx:id="contentorFundo" minHeight="0.0" minWidth="0.0"/>
+
+    <!-- Coluna central com título, cartão de configuração do jogador e botões principais -->
+    <VBox alignment="CENTER" spacing="12.0">
+        <padding>
+            <Insets bottom="16.0" left="40.0" right="40.0" top="16.0"/>
+        </padding>
+
+        <Label styleClass="titulo-menu" text="A TORRE MÁGICA"/>
+        <Label styleClass="subtitulo-menu" text="Sobe os 50 andares e salva a princesa!"/>
+
+        <!-- Cartão de entrada para o nome do jogador, validação e seleção de dificuldade -->
+        <VBox maxWidth="360.0" spacing="8.0" styleClass="painel-menu">
+            <padding>
+                <Insets bottom="18.0" left="22.0" right="22.0" top="16.0"/>
+            </padding>
+            <Label styleClass="etiqueta" text="NOME DO JOGADOR"/>
+            <TextField fx:id="txtNome" onAction="#onIniciar" promptText="Escreve o teu nome" styleClass="campo"/>
+            <!-- Mensagem de validação oculta até o utilizador tentar iniciar sem nome -->
+            <Label fx:id="lblErro" managed="false" visible="false" wrapText="true"/>
+            <Label styleClass="etiqueta" text="DIFICULDADE"/>
+            <ComboBox fx:id="cbDificuldade" maxWidth="Infinity" styleClass="campo"/>
+        </VBox>
+
+        <!-- Botão por omissão (ativa com Enter) para iniciar a partida e botão para encerrar a aplicação -->
+        <Button defaultButton="true" onAction="#onIniciar" styleClass="botao-principal" text="Iniciar novo jogo"/>
+        <Button onAction="#onSair" styleClass="botao-menu" text="Sair"/>
+    </VBox>
+</StackPane>
