@@ -39,7 +39,7 @@ Também se pode correr pelo painel **Maven**: **Plugins → javafx → javafx:ru
 
 ```bash
 # Windows
-mvnw.cmd clean javafx:run
+.\mvnw.cmd clean javafx:run
 
 # Linux / macOS
 ./mvnw clean javafx:run
