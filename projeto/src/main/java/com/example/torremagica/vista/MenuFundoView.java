@@ -270,11 +270,11 @@ public final class MenuFundoView extends Pane {
         animacoes.add(ondular);
     }
 
-    // Torre com o Dragão Ancião
+    // Torre com o Dragão
 
     /**
      * Desenha a torre com tijolos, ameias, janelas cintilantes, a princesa no
-     * topo e o Dragão Ancião animado.
+     * topo e o Dragão animado.
      */
     private void desenharTorre() {
         double xd = X_TORRE + LARGURA_TORRE;
