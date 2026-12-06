@@ -59,7 +59,7 @@ public final class FimJogoView extends StackPane {
         if (vitoria) {
             cor = OURO;
             titulo = new Label("VITÓRIA!");
-            frase = new Label("Derrotaste o Dragão Ancião e salvaste a princesa, " + jogador.getNome()
+            frase = new Label("Derrotaste o Dragão e salvaste a princesa, " + jogador.getNome()
                     + " (" + jogador.getHeroi().getNome() + ")!");
             segundoCartao = cartao("BÓNUS DE VIDA", "+" + partida.getBonusVitoria(), "#9cff6b");
         } else {
