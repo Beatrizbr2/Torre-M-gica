@@ -13,27 +13,47 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-// Gere o top de pontuações e a persistência em ficheiro de texto.
+/**
+ * Gere a classificação das melhores pontuações da Torre Mágica e a respetiva
+ * persistência em ficheiro de texto codificado em UTF-8, mantendo apenas os
+ * primeiros {@value #TAMANHO_RANKING} registos ordenados.
+ */
 public class GestorPontuacao {
 
-    // Nome padrão do ficheiro e limite de registos no ranking.
+    /** Nome padrão do ficheiro utilizado para persistir o ranking. */
     public static final String FICHEIRO_POR_OMISSAO = "ranking_torre.txt";
+
+    /** Número máximo de entradas mantidas no topo do ranking. */
     public static final int TAMANHO_RANKING = 5;
 
     private final Path ficheiro;
     private final List<RegistoPontuacao> ranking = new ArrayList<>();
 
-    // Cria o gestor usando o ficheiro padrão na pasta atual.
+    /**
+     * Cria um gestor de pontuação associado ao ficheiro padrão
+     * ({@value #FICHEIRO_POR_OMISSAO}) no diretório de trabalho atual.
+     */
     public GestorPontuacao() {
         this(Paths.get(FICHEIRO_POR_OMISSAO));
     }
 
-    // Cria o gestor apontando para um caminho específico.
+    /**
+     * Cria um gestor de pontuação apontando para um caminho de ficheiro específico.
+     *
+     * @param ficheiro caminho do ficheiro de ranking a ler e gravar
+     */
     public GestorPontuacao(Path ficheiro) {
         this.ficheiro = ficheiro;
     }
 
-    // Carrega e ordena os registos existentes no ficheiro.
+    /**
+     * Carrega os registos existentes no ficheiro, ordena-os e limita o ranking a
+     * {@value #TAMANHO_RANKING} entradas. Se o ficheiro ainda não existir, limpa a
+     * lista em memória sem lançar erro.
+     *
+     * @throws PontuacaoException se ocorrer erro de leitura do ficheiro ou se os
+     *                            dados armazenados forem inválidos
+     */
     public void carregar() throws PontuacaoException {
         ranking.clear();
         if (!Files.exists(ficheiro)) {
@@ -55,7 +75,19 @@ public class GestorPontuacao {
         cortar();
     }
 
-    // Insere uma nova pontuação, atualiza o top e grava se entrar no ranking.
+    /**
+     * Regista uma nova pontuação, atualiza e ordena o ranking e, caso a entrada
+     * permaneça no top, persiste o ranking atualizado no ficheiro.
+     *
+     * @param nome        nome do jogador
+     * @param heroi       nome ou tipo do herói utilizado
+     * @param dificuldade nome ou nível de dificuldade da partida
+     * @param andarMaximo andar mais alto alcançado na partida
+     * @param pontos      pontuação final obtida
+     * @return posição (baseada em {@code 1}) ocupada no ranking, ou {@code 0} se
+     *         não tiver entrado na tabela final
+     * @throws PontuacaoException se ocorrer erro ao gravar o ficheiro do ranking
+     */
     public int registarPontuacao(String nome, String heroi, String dificuldade, int andarMaximo, int pontos)
             throws PontuacaoException {
         RegistoPontuacao novo = new RegistoPontuacao(nome, heroi, dificuldade, andarMaximo, pontos);
@@ -70,14 +102,21 @@ public class GestorPontuacao {
         return posicao;
     }
 
-    // Remove excedentes além do tamanho máximo do ranking.
+    /**
+     * Remove os últimos elementos da lista até o ranking conter no máximo
+     * {@value #TAMANHO_RANKING} registos.
+     */
     private void cortar() {
         while (ranking.size() > TAMANHO_RANKING) {
             ranking.remove(ranking.size() - 1);
         }
     }
 
-    // Escreve todas as linhas do ranking atual no ficheiro.
+    /**
+     * Serializa todos os registos atuais do ranking e escreve-os no ficheiro em UTF-8.
+     *
+     * @throws PontuacaoException se falhar a escrita no ficheiro
+     */
     private void guardar() throws PontuacaoException {
         List<String> linhas = new ArrayList<>();
         for (RegistoPontuacao r : ranking) {
@@ -90,12 +129,15 @@ public class GestorPontuacao {
         }
     }
 
-    // Devolve a maior pontuação guardada ou 0 se o ranking estiver vazio.
+    /**
+     * Devolve a maior pontuação presente no ranking, ou {@code 0} se este estiver vazio.
+     *
+     * @return pontuação máxima registada ou {@code 0}
+     */
     public int getPontuacaoMaxima() {
         if (ranking.isEmpty()) {
             return 0;
         }
         return ranking.get(0).getPontos();
     }
-
 }

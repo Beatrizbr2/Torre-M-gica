@@ -17,13 +17,25 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-// Gera as cartas da torre conforme o andar, a zona e a dificuldade.
+/**
+ * Responsável pela geração das cartas da torre de acordo com o andar atual,
+ * a {@link ZonaTorre} correspondente e a {@link Dificuldade} selecionada.
+ * Trata encontros especiais (como o Troll da Ponte e o Dragão Ancião), ajusta
+ * parâmetros de dificuldade/dano e mantém um histórico recente para reduzir
+ * repetições consecutivas de cartas comuns.
+ */
 public class Baralho {
 
-    // Constantes dos chefes, andar do troll e memória de repetição.
+    /** Nome do chefe final localizado no último andar da torre. */
     public static final String NOME_DRAGAO = "Dragão Ancião";
+
+    /** Nome do chefe intermédio que bloqueia a passagem até ser derrotado. */
     public static final String NOME_TROLL = "Troll da Ponte";
+
+    /** Número do andar onde aparece o {@link #NOME_TROLL}. */
     public static final int ANDAR_TROLL = 25;
+
+    /** Número máximo de cartas recentes mantidas em memória para evitar repetições imediatas. */
     public static final int MEMORIA = 3;
 
     private final Dificuldade dificuldade;
@@ -31,12 +43,25 @@ public class Baralho {
     // Guarda nomes das últimas cartas para reduzir repetições seguidas.
     private final List<String> recentes = new ArrayList<>();
 
-    // Cria um baralho com gerador aleatório padrão.
+    /**
+     * Cria um baralho para a dificuldade indicada utilizando um gerador
+     * aleatório {@link Random} por omissão.
+     *
+     * @param dificuldade nível de dificuldade da partida (não pode ser {@code null})
+     * @throws IllegalArgumentException se {@code dificuldade} for {@code null}
+     */
     public Baralho(Dificuldade dificuldade) {
         this(dificuldade, new Random());
     }
 
-    // Cria um baralho com dificuldade e gerador aleatório definidos.
+    /**
+     * Cria um baralho com dificuldade e gerador aleatório explícitos (útil para
+     * testes determinísticos ou sementes controladas).
+     *
+     * @param dificuldade nível de dificuldade da partida (não pode ser {@code null})
+     * @param random      gerador de números aleatórios a utilizar (não pode ser {@code null})
+     * @throws IllegalArgumentException se {@code dificuldade} ou {@code random} forem {@code null}
+     */
     public Baralho(Dificuldade dificuldade, Random random) {
         if (dificuldade == null || random == null) {
             throw new IllegalArgumentException("A dificuldade e o gerador aleatório são obrigatórios.");
@@ -45,7 +70,16 @@ public class Baralho {
         this.random = random;
     }
 
-    // Devolve a carta correspondente ao andar atual.
+    /**
+     * Obtém a carta correspondente ao andar indicado, tendo em conta os andares de
+     * chefe, a zona da torre e o histórico de cartas sorteadas recentemente.
+     *
+     * @param andar          andar atual da torre (entre {@code 1} e {@link PartidaJogo#TOTAL_ANDARES})
+     * @param trollDerrotado {@code true} se o Troll da Ponte já tiver sido derrotado,
+     *                       {@code false} caso contrário
+     * @return instância concreta de {@link Carta} para o andar
+     * @throws IllegalArgumentException se o andar for inválido ou corresponder a um andar de acampamento
+     */
     public Carta tirarCarta(int andar, boolean trollDerrotado) {
         if (andar < 1 || andar > PartidaJogo.TOTAL_ANDARES) {
             throw new IllegalArgumentException("Andar inválido: " + andar);
@@ -78,7 +112,13 @@ public class Baralho {
         return carta;
     }
 
-    // Sorteia uma carta comum com base na probabilidade de ameaça da zona e dificuldade.
+    /**
+     * Sorteia uma carta comum (monstro, armadilha, tesouro, poção ou evento especial)
+     * com base na probabilidade de ameaça da zona e no bónus da dificuldade.
+     *
+     * @param zona zona da torre onde o jogador se encontra
+     * @return carta sorteada
+     */
     private Carta gerarCarta(ZonaTorre zona) {
         boolean ameaca = random.nextInt(100) < zona.getPercentagemAmeacas() + dificuldade.getBonusAmeacas();
         int sorteio = random.nextInt(100);
@@ -102,7 +142,13 @@ public class Baralho {
         return new CartaFogueira();
     }
 
-    // Cria um monstro ajustado à zona e dificuldade.
+    /**
+     * Cria uma carta de {@link CartaMonstro} com força, dano e recompensa ajustados
+     * à zona e à dificuldade.
+     *
+     * @param z zona atual da torre
+     * @return monstro criado
+     */
     private CartaMonstro criarMonstro(ZonaTorre z) {
         switch (random.nextInt(4)) {
             case 0:
@@ -116,7 +162,13 @@ public class Baralho {
         }
     }
 
-    // Cria uma armadilha ajustada à zona e dificuldade.
+    /**
+     * Cria uma carta de {@link CartaArmadilha} com valor de fuga e dano ajustados
+     * à zona e à dificuldade.
+     *
+     * @param z zona atual da torre
+     * @return armadilha criada
+     */
     private CartaArmadilha criarArmadilha(ZonaTorre z) {
         if (random.nextBoolean()) {
             return new CartaArmadilha("Chão Falso", "O chão desaba debaixo dos teus pés.", forca(3, z), dano(10, z));
@@ -124,7 +176,11 @@ public class Baralho {
         return new CartaArmadilha("Dardos Envenenados", "Disparam das paredes.", forca(3, z), dano(14, z));
     }
 
-    // Cria uma carta de tesouro aleatória.
+    /**
+     * Cria uma carta aleatória de {@link CartaTesouro}.
+     *
+     * @return tesouro criado
+     */
     private CartaTesouro criarTesouro() {
         switch (random.nextInt(3)) {
             case 0:
@@ -136,7 +192,11 @@ public class Baralho {
         }
     }
 
-    // Cria uma carta de poção aleatória.
+    /**
+     * Cria uma carta aleatória de {@link CartaPocao}.
+     *
+     * @return poção criada
+     */
     private CartaPocao criarPocao() {
         if (random.nextBoolean()) {
             return new CartaPocao("Poção Pequena", "Um frasco com líquido vermelho.", 3);
@@ -144,7 +204,14 @@ public class Baralho {
         return new CartaPocao("Elixir Mágico", "Brilha com uma luz dourada.", 5);
     }
 
-    // Calcula a força final limitada a 6 (valor máximo do dado de seis faces).
+    /**
+     * Calcula o valor final de força/fuga somando os bónus de dificuldade e zona,
+     * limitando o resultado ao máximo de {@code 6} (dado de seis faces).
+     *
+     * @param forcaBase valor base de força ou fuga
+     * @param z         zona atual da torre
+     * @return valor final limitado a {@code 6}
+     */
     private int forca(int forcaBase, ZonaTorre z) {
         int forca = forcaBase + dificuldade.getBonusForca() + z.getBonusForca();
         if (forca > 6) {
@@ -153,7 +220,14 @@ public class Baralho {
         return forca;
     }
 
-    // Calcula o dano final aplicando multiplicadores de dificuldade e zona.
+    /**
+     * Calcula o dano final arredondado aplicando os multiplicadores da dificuldade
+     * e da zona atual.
+     *
+     * @param danoBase dano base antes dos multiplicadores
+     * @param z        zona atual da torre
+     * @return dano final arredondado para inteiro
+     */
     private int dano(int danoBase, ZonaTorre z) {
         double dano = danoBase * dificuldade.getMultiplicadorDano() * z.getMultiplicadorDano();
         return (int) Math.round(dano);

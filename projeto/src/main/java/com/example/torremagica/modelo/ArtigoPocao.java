@@ -3,24 +3,42 @@ package com.example.torremagica.modelo;
 // Exceção lançada quando não é possível comprar a poção
 import com.example.torremagica.modelo.excecoes.CompraInvalidaException;
 
-// Artigo da loja que recupera metade da vida máxima do jogador.
+/**
+ * Representa um artigo da loja do acampamento que restaura metade da vida
+ * máxima do jogador, aplicando eventuais modificadores de cura do herói atual
+ * e ajustando o custo de acordo com a dificuldade da partida.
+ */
 public class ArtigoPocao extends ArtigoLoja {
 
-    // Custo base antes do ajuste pela dificuldade.
+    /** Custo base da poção antes da aplicação do multiplicador da dificuldade. */
     public static final int PRECO_BASE = 400;
 
-    // Cria o artigo da Poção Grande com nome e descrição fixos.
+    /**
+     * Cria o artigo da Poção Grande com nome e descrição predefinidos.
+     */
     public ArtigoPocao() {
         super("Poção Grande", "Recupera metade da vida máxima.");
     }
 
-    // Calcula o preço ajustado pela dificuldade da partida.
+    /**
+     * Calcula o preço final da poção na loja de acordo com a dificuldade da partida.
+     *
+     * @param partida partida em curso onde o artigo será adquirido
+     * @return preço ajustado em pontos
+     */
     @Override
     public int getPreco(PartidaJogo partida) {
         return ajustar(PRECO_BASE, partida);
     }
 
-    // Impede a compra se o jogador já estiver com a vida máxima.
+    /**
+     * Verifica se o jogador pode comprar a poção, impedindo a compra caso já
+     * tenha a vida no máximo.
+     *
+     * @param partida partida em curso
+     * @throws CompraInvalidaException se a vida atual do jogador já for igual ou
+     *                                 superior à vida máxima
+     */
     @Override
     public void validar(PartidaJogo partida) throws CompraInvalidaException {
         Jogador j = partida.getJogador();
@@ -29,7 +47,12 @@ public class ArtigoPocao extends ArtigoLoja {
         }
     }
 
-    // Restaura metade da vida máxima, aplicando o bónus de cura do herói.
+    /**
+     * Aplica o efeito de cura correspondente a metade da vida máxima do jogador,
+     * passando esse valor pelo ajuste de cura do herói ativo.
+     *
+     * @param partida partida em curso onde o efeito será aplicado
+     */
     @Override
     void aplicar(PartidaJogo partida) {
         Jogador j = partida.getJogador();

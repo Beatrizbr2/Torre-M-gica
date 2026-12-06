@@ -3,10 +3,14 @@ package com.example.torremagica.modelo;
 // Classe base do herói selecionado pelo jogador
 import com.example.torremagica.modelo.herois.Heroi;
 
-// Representa o estado do jogador numa partida (vida, vidas, herói, pontuação e carteira).
+/**
+ * Representa o estado do jogador numa partida da Torre Mágica, reunindo
+ * identidade, {@link Heroi} ativo, pontos de vida atuais e máximos, vidas
+ * restantes, pontuação acumulada e saldo da carteira para compras na loja.
+ */
 public class Jogador {
 
-    // Limite máximo de caracteres para o nome do jogador.
+    /** Número máximo de caracteres permitido para o nome do jogador. */
     public static final int TAMANHO_MAXIMO_NOME = 20;
 
     private final String nome;
@@ -19,7 +23,17 @@ public class Jogador {
     private int pontuacao;
     private int carteira;
 
-    // Valida os parâmetros iniciais e cria o jogador com vida cheia e sem pontos.
+    /**
+     * Valida os parâmetros iniciais e cria um novo jogador com vida máxima
+     * calculada pelo herói, pontuação e carteira a zero.
+     *
+     * @param nome     nome do jogador (não pode ser nulo, vazio ou exceder
+     *                 {@value #TAMANHO_MAXIMO_NOME} caracteres após {@code trim()})
+     * @param heroi    herói inicial escolhido (não pode ser {@code null})
+     * @param vidaBase vida base definida pela dificuldade (deve ser positiva)
+     * @param vidas    número inicial de vidas (deve ser positivo)
+     * @throws IllegalArgumentException se algum parâmetro for inválido ou nulo
+     */
     public Jogador(String nome, Heroi heroi, int vidaBase, int vidas) {
         if (heroi == null) {
             throw new IllegalArgumentException("Falta o herói do jogador.");
@@ -43,7 +57,13 @@ public class Jogador {
         this.carteira = 0;
     }
 
-    // Subtrai vida sem permitir valores negativos.
+    /**
+     * Subtrai {@code quantidade} aos pontos de vida atuais, limitando o valor
+     * mínimo a {@code 0}.
+     *
+     * @param quantidade pontos de vida a perder (não pode ser negativa)
+     * @throws IllegalArgumentException se {@code quantidade} for negativa
+     */
     public void perderVida(int quantidade) {
         if (quantidade < 0) {
             throw new IllegalArgumentException("A quantidade não pode ser negativa.");
@@ -51,7 +71,12 @@ public class Jogador {
         vida = Math.max(0, vida - quantidade);
     }
 
-    // Recupera vida sem ultrapassar a vida máxima atual.
+    /**
+     * Recupera {@code quantidade} pontos de vida sem ultrapassar {@code vidaMaxima}.
+     *
+     * @param quantidade pontos de vida a recuperar (não pode ser negativa)
+     * @throws IllegalArgumentException se {@code quantidade} for negativa
+     */
     public void ganharVida(int quantidade) {
         if (quantidade < 0) {
             throw new IllegalArgumentException("A quantidade não pode ser negativa.");
@@ -59,12 +84,19 @@ public class Jogador {
         vida = Math.min(vidaMaxima, vida + quantidade);
     }
 
-    // Restaura a vida ao valor máximo.
+    /**
+     * Restaura os pontos de vida atuais para o valor de {@code vidaMaxima}.
+     */
     public void curarTudo() {
         vida = vidaMaxima;
     }
 
-    // Soma pontos tanto à pontuação total como à carteira.
+    /**
+     * Adiciona {@code pontos} à pontuação total acumulada e ao saldo da carteira.
+     *
+     * @param pontos quantidade de pontos a somar (não pode ser negativa)
+     * @throws IllegalArgumentException se {@code pontos} for negativo
+     */
     public void adicionarPontos(int pontos) {
         if (pontos < 0) {
             throw new IllegalArgumentException("Os pontos não podem ser negativos.");
@@ -73,7 +105,14 @@ public class Jogador {
         carteira += pontos;
     }
 
-    // Deduz pontos da carteira mantendo a pontuação total inalterada.
+    /**
+     * Deduz {@code pontos} da carteira sem alterar a pontuação total acumulada.
+     *
+     * @param pontos quantidade de pontos a gastar (deve estar entre {@code 0} e
+     *               o saldo atual da carteira)
+     * @throws IllegalArgumentException se {@code pontos} for negativo ou superior
+     *                                  ao saldo disponível
+     */
     public void gastar(int pontos) {
         if (pontos < 0 || pontos > carteira) {
             throw new IllegalArgumentException("Não tens pontos suficientes.");
@@ -81,18 +120,30 @@ public class Jogador {
         carteira -= pontos;
     }
 
-    // Decrementa uma vida e reduz a carteira para metade.
+    /**
+     * Decrementa uma vida (até ao mínimo de {@code 0}) e reduz o saldo da
+     * carteira para metade (divisão inteira por {@code 2}).
+     */
     public void perderUmaVida() {
         vidas = Math.max(0, vidas - 1);
         carteira = carteira / 2;
     }
 
-    // Adiciona uma vida extra.
+    /**
+     * Incrementa em uma unidade o número de vidas restantes do jogador.
+     */
     public void ganharUmaVida() {
         vidas++;
     }
 
-    // Atualiza o herói e a vida máxima sem curar a vida já perdida.
+    /**
+     * Substitui o herói atual e recalcula a vida máxima a partir de {@code vidaBase},
+     * preservando a diferença de vida já perdida para evitar abusos de cura e
+     * garantindo pelo menos {@code 1} ponto de vida.
+     *
+     * @param novo novo herói a atribuir ao jogador (não pode ser {@code null})
+     * @throws IllegalArgumentException se {@code novo} for {@code null}
+     */
     public void trocarHeroi(Heroi novo) {
         if (novo == null) {
             throw new IllegalArgumentException("Falta o herói.");
@@ -104,42 +155,74 @@ public class Jogador {
         vida = Math.max(1, vidaMaxima - vidaEmFalta);
     }
 
-    // Indica se o jogador ainda tem pontos de vida.
+    /**
+     * Indica se o jogador possui pontos de vida positivos.
+     *
+     * @return {@code true} se {@code vida > 0}, {@code false} caso contrário
+     */
     public boolean estaVivo() {
         return vida > 0;
     }
 
-    // Devolve o herói atual.
+    /**
+     * Devolve o herói atualmente selecionado pelo jogador.
+     *
+     * @return herói atual
+     */
     public Heroi getHeroi() {
         return heroi;
     }
 
-    // Devolve o nome do jogador.
+    /**
+     * Devolve o nome do jogador.
+     *
+     * @return nome do jogador
+     */
     public String getNome() {
         return nome;
     }
 
-    // Devolve a vida atual.
+    /**
+     * Devolve os pontos de vida atuais do jogador.
+     *
+     * @return vida atual
+     */
     public int getVida() {
         return vida;
     }
 
-    // Devolve a vida máxima com o herói atual.
+    /**
+     * Devolve a vida máxima atual do jogador, já com o ajuste do herói.
+     *
+     * @return vida máxima atual
+     */
     public int getVidaMaxima() {
         return vidaMaxima;
     }
 
-    // Devolve o número de vidas restantes.
+    /**
+     * Devolve o número de vidas restantes do jogador.
+     *
+     * @return número de vidas
+     */
     public int getVidas() {
         return vidas;
     }
 
-    // Devolve a pontuação acumulada.
+    /**
+     * Devolve a pontuação total acumulada na partida.
+     *
+     * @return pontuação acumulada
+     */
     public int getPontuacao() {
         return pontuacao;
     }
 
-    // Devolve o saldo atual da carteira.
+    /**
+     * Devolve o saldo disponível na carteira para compras na loja.
+     *
+     * @return saldo da carteira
+     */
     public int getCarteira() {
         return carteira;
     }
