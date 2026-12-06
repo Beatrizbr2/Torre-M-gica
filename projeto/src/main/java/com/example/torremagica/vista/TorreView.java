@@ -837,8 +837,8 @@ public final class TorreView extends Pane {
     }
 
     /**
-     * Verifica se a carta corresponde ao encontro final contra o Dragão
-     * Ancião.
+     * Verifica se a carta corresponde ao encontro final contra o Dragão.
+     * 
      *
      * @param carta carta a avaliar
      * @return {@code true} se for a carta do Dragão, {@code false} caso
