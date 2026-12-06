@@ -289,7 +289,7 @@ public final class RegrasView extends StackPane {
     private Node paginaObjetivo() {
         Label texto = texto("A princesa está presa no andar " + PartidaJogo.TOTAL_ANDARES + ", guardada pelo "
                 + "Dragão. Começas como Aprendiz: sobe a torre, junta pontos, compra heróis nos "
-                + "acampamentos, vence o Troll da Ponte no andar " + Baralho.ANDAR_TROLL
+                + "acampamentos, vence o Troll no andar " + Baralho.ANDAR_TROLL
                 + ", derrota o dragão e salva a princesa!", 15);
         HBox objetivo = new HBox(14, Ilustracoes.heroi(TipoHeroi.APRENDIZ, 76), texto, Ilustracoes.princesa(70), Ilustracoes.dragao(76));
         objetivo.setAlignment(Pos.CENTER_LEFT);
