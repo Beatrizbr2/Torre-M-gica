@@ -39,7 +39,12 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 
-// Controlador do ecrã principal do jogo.
+/**
+ * Controlador JavaFX responsável pelo ecrã principal de jogo da Torre Mágica.
+ * Coordena a interação do utilizador (tirar cartas, efetuar escolhas, lançar o dado,
+ * aceder ao acampamento/loja e reiniciar ou sair), atualiza os elementos visuais e
+ * sincroniza o estado da interface com {@link PartidaJogo} e {@link GestorPontuacao}.
+ */
 public class JogoController {
 
     private static final int MAXIMO_HISTORICO = 12;
@@ -92,7 +97,10 @@ public class JogoController {
     private BarraVidaView barraVida;
     private boolean animacaoEmCurso;
 
-    // Inicializa os componentes visuais auxiliares.
+    /**
+     * Inicializa os componentes visuais auxiliares (dado e barra de vida) após o
+     * carregamento do FXML.
+     */
     @FXML
     private void initialize() {
         dado = new DadoView();
@@ -101,7 +109,12 @@ public class JogoController {
         contentorVida.getChildren().setAll(barraVida);
     }
 
-    // Prepara e inicia o ecrã para uma nova partida.
+    /**
+     * Prepara e inicia o ecrã de jogo para uma nova partida.
+     *
+     * @param partida         instância da partida a decorrer
+     * @param gestorPontuacao gestor responsável pela consulta e registo de recordes
+     */
     public void iniciar(PartidaJogo partida, GestorPontuacao gestorPontuacao) {
         this.partida = partida;
         this.gestorPontuacao = gestorPontuacao;
@@ -124,7 +137,10 @@ public class JogoController {
         atualizarInterface();
     }
 
-    // Trata o clique no botão de tirar carta ou continuar subida.
+    /**
+     * Processa o clique no botão de tirar carta ou, quando em acampamento,
+     * prossegue a subida para o andar seguinte.
+     */
     @FXML
     private void onTirarCarta() {
         if (animacaoEmCurso) {
@@ -162,7 +178,10 @@ public class JogoController {
         atualizarInterface();
     }
 
-    // Trata o clique no botão de lançar o dado ou abrir a loja.
+    /**
+     * Processa o clique no botão de lançar o dado ou, quando em acampamento,
+     * abre a loja do acampamento.
+     */
     @FXML
     private void onLancarDado() {
         if (animacaoEmCurso) {
@@ -184,7 +203,10 @@ public class JogoController {
         }
     }
 
-    // Reinicia a partida após confirmação, se já estiver a decorrer.
+    /**
+     * Reinicia a partida mantendo o nome do jogador e a dificuldade atual,
+     * pedindo confirmação caso exista uma partida em curso.
+     */
     @FXML
     private void onNovaPartida() {
         if (animacaoEmCurso) {
@@ -200,7 +222,10 @@ public class JogoController {
         iniciar(new PartidaJogo(partida.getJogador().getNome(), partida.getDificuldade()), gestorPontuacao);
     }
 
-    // Volta ao menu inicial após confirmação, se necessário.
+    /**
+     * Navega de volta para o menu principal, pedindo confirmação se a partida
+     * estiver a decorrer.
+     */
     @FXML
     private void onMenu() {
         if (animacaoEmCurso) {
@@ -216,13 +241,19 @@ public class JogoController {
         Navegador.mostrarMenu(partida.getJogador().getNome(), partida.getDificuldade());
     }
 
-    // Abre a janela de regras sobre o jogo.
+    /**
+     * Abre a janela de regras do jogo sobre o contentor principal.
+     */
     @FXML
     private void onRegras() {
         RegrasView.mostrar(raiz);
     }
 
-    // Apresenta os botões de escolha para a carta atual.
+    /**
+     * Apresenta a pergunta e os botões de opção correspondentes a uma {@link CartaComEscolha}.
+     *
+     * @param carta carta que requer escolha do jogador
+     */
     private void mostrarEscolha(CartaComEscolha carta) {
         lblPergunta.setText(carta.getPergunta());
         Estilos.texto(lblPergunta, Estilos.OURO_CLARO, 15, true);
@@ -246,14 +277,20 @@ public class JogoController {
         aparecer.play();
     }
 
-    // Esconde e limpa o painel de escolha.
+    /**
+     * Oculta o painel de escolha e remove os botões de opção criados anteriormente.
+     */
     private void esconderEscolha() {
         caixaEscolha.setVisible(false);
         caixaEscolha.setManaged(false);
         caixaOpcoes.getChildren().clear();
     }
 
-    // Regista a opção escolhida pelo jogador.
+    /**
+     * Regista a opção selecionada pelo jogador na carta atual e atualiza a interface.
+     *
+     * @param opcao índice da opção escolhida
+     */
     private void onEscolher(int opcao) {
         if (animacaoEmCurso) {
             return;
@@ -270,7 +307,11 @@ public class JogoController {
         atualizarInterface();
     }
 
-    // Mostra o resultado da jogada e inicia a animação na torre.
+    /**
+     * Apresenta o resultado da jogada na mensagem, no histórico e na animação da torre.
+     *
+     * @param jogada resultado produzido pela resolução da jogada atual
+     */
     private void mostrarResultado(ResultadoJogada jogada) {
         boolean sucesso = jogada.getResultadoCarta().isSucesso();
 
@@ -321,7 +362,10 @@ public class JogoController {
         pausa.play();
     }
 
-    // Conclui as animações e avança o estado do ecrã.
+    /**
+     * Finaliza o bloqueio de animação e encaminha o fluxo conforme o estado da partida
+     * (acampamento/loja, próximo turno ou fim de jogo).
+     */
     private void fimDasAnimacoes() {
         animacaoEmCurso = false;
         if (partida.getEstado() == EstadoPartida.NO_ACAMPAMENTO) {
@@ -340,12 +384,16 @@ public class JogoController {
         }
     }
 
-    // Abre a loja do acampamento.
+    /**
+     * Abre a vista da loja no acampamento atual.
+     */
     private void abrirLoja() {
         new LojaView(partida, () -> aposCompra(), () -> continuarSubida()).mostrarEm(raiz);
     }
 
-    // Atualiza o ecrã e o herói na torre após uma compra.
+    /**
+     * Atualiza o herói visual na torre, o histórico e os indicadores após uma compra na loja.
+     */
     private void aposCompra() {
         TipoHeroi atual = partida.getJogador().getHeroi().getTipo();
         // Atualiza o visual do herói caso tenha sido trocado na loja.
@@ -360,7 +408,9 @@ public class JogoController {
         atualizarInterface();
     }
 
-    // Avança para o andar seguinte ao sair do acampamento.
+    /**
+     * Sai do acampamento e anima a subida do jogador para o andar seguinte.
+     */
     private void continuarSubida() {
         try {
             partida.sairDoAcampamento();
@@ -379,7 +429,9 @@ public class JogoController {
         });
     }
 
-    // Mostra as informações do acampamento no painel da carta.
+    /**
+     * Atualiza o painel central para refletir o estado de acampamento e ponto de renascimento.
+     */
     private void mostrarAcampamento() {
         Estilos.carta(painelCarta, TipoCarta.DESCANSO, 16, 3);
         lblTipoCarta.setText("ACAMPAMENTO");
@@ -392,7 +444,10 @@ public class JogoController {
                 + (partida.getAndarAtual() + 1) + ".", TipoMensagem.SUCESSO);
     }
 
-    // Atualiza todos os dados visíveis na interface.
+    /**
+     * Sincroniza etiquetas de jogador, andar, vida, carteira, pontuação, recorde,
+     * efeitos ativos e estado dos botões com os dados atuais da partida.
+     */
     private void atualizarInterface() {
         Jogador jogador = partida.getJogador();
         lblJogador.setText(jogador.getNome() + " · " + jogador.getHeroi().getNome());
@@ -422,7 +477,9 @@ public class JogoController {
         atualizarBotoes();
     }
 
-    // Atualiza os efeitos ativos do jogador no ecrã.
+    /**
+     * Atualiza a indicação de efeitos ativos do jogador (bênçãos e estados do herói).
+     */
     private void atualizarEfeitos() {
         String efeitos = "";
         if (partida.getCartasComBencao() > 0) {
@@ -439,7 +496,9 @@ public class JogoController {
         Estilos.texto(lblEfeitos, Estilos.TEXTO_ETIQUETA, 12, false);
     }
 
-    // Atualiza o texto e o estado dos botões principais.
+    /**
+     * Atualiza o texto, o estado ativo/desativado e o destaque visual dos controlos principais.
+     */
     private void atualizarBotoes() {
         boolean bloqueado = animacaoEmCurso || partida.isTerminada();
         btnTirarCarta.setDisable(bloqueado);
@@ -459,7 +518,11 @@ public class JogoController {
         Estilos.destacar(btnLancarDado, !bloqueado && estado == EstadoPartida.AGUARDA_DADO);
     }
 
-    // Mostra os dados e a ilustração da carta revelada.
+    /**
+     * Preenche o painel de carta com a ilustração, nome, descrição e detalhes da carta revelada.
+     *
+     * @param carta carta a apresentar na interface
+     */
     private void mostrarCarta(Carta carta) {
         Estilos.carta(painelCarta, carta.getTipo(), 16, 3);
         lblTipoCarta.setText(carta.getTipo().getNome().toUpperCase());
@@ -469,7 +532,9 @@ public class JogoController {
         lblDetalhesCarta.setText(carta.getDetalhes().replace("   ", "\n"));
     }
 
-    // Mostra o verso da carta para o andar atual.
+    /**
+     * Repõe o painel de carta para o estado de verso/aguardar nova carta no andar atual.
+     */
     private void mostrarVersoCarta() {
         Estilos.carta(painelCarta, null, 16, 3);
         lblTipoCarta.setText("TORRE MÁGICA");
@@ -481,13 +546,23 @@ public class JogoController {
         lblDetalhesCarta.setText("");
     }
 
-    // Atualiza a mensagem de estado no ecrã.
+    /**
+     * Apresenta uma mensagem de feedback ao utilizador aplicando o estilo correspondente ao tipo.
+     *
+     * @param texto texto da mensagem
+     * @param tipo  categoria visual da mensagem
+     */
     private void mostrarMensagem(String texto, TipoMensagem tipo) {
         lblMensagem.setText(texto);
         Estilos.mensagem(lblMensagem, tipo);
     }
 
-    // Adiciona um registo no topo do histórico.
+    /**
+     * Insere uma nova linha no topo do histórico de jogadas e limita o número de entradas visíveis.
+     *
+     * @param texto   descrição resumida da jogada ou evento
+     * @param sucesso {@code true} se o evento foi favorável, {@code false} caso contrário
+     */
     private void adicionarHistorico(String texto, boolean sucesso) {
         Label linha = new Label(texto);
         if (sucesso) {
@@ -511,7 +586,12 @@ public class JogoController {
         }
     }
 
-    // Verifica se a partida já avançou além do início.
+    /**
+     * Verifica se a partida já progrediu além do estado inicial e ainda não terminou.
+     *
+     * @return {@code true} se a partida estiver a decorrer com progresso registado,
+     *         {@code false} caso contrário
+     */
     private boolean partidaEmCurso() {
         if (partida.isTerminada()) {
             return false;
@@ -519,7 +599,9 @@ public class JogoController {
         return partida.getAndarAtual() > 1 || partida.getEstado() == EstadoPartida.AGUARDA_DADO;
     }
 
-    // Anima a viragem da carta.
+    /**
+     * Executa uma animação de viragem horizontal no painel da carta.
+     */
     private void animarCarta() {
         ScaleTransition virar = new ScaleTransition(Duration.millis(250), painelCarta);
         virar.setFromX(0.0);
@@ -527,7 +609,11 @@ public class JogoController {
         virar.play();
     }
 
-    // Aplica um pequeno tremor visual a um nó.
+    /**
+     * Aplica uma animação curta de tremor horizontal num nó JavaFX.
+     *
+     * @param no elemento visual a animar
+     */
     private void tremer(Node no) {
         TranslateTransition t = new TranslateTransition(Duration.millis(50), no);
         t.setFromX(-6);
@@ -538,7 +624,9 @@ public class JogoController {
         t.play();
     }
 
-    // Regista a pontuação e abre o ecrã de fim de jogo.
+    /**
+     * Regista a pontuação final (se possível) e abre o ecrã de conclusão da partida.
+     */
     private void terminarPartida() {
         Jogador jogador = partida.getJogador();
         boolean vitoria = partida.getEstado() == EstadoPartida.VITORIA;

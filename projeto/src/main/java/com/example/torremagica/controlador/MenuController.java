@@ -13,7 +13,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.StackPane;
 
-// Controlador do menu inicial.
+/**
+ * Controlador JavaFX responsável pelo menu inicial da aplicação Torre Mágica.
+ * Permite introduzir o nome do jogador, selecionar o nível de dificuldade,
+ * iniciar uma nova partida ou encerrar a aplicação.
+ */
 public class MenuController {
 
     // Campos de entrada e mensagens do menu.
@@ -28,7 +32,11 @@ public class MenuController {
 
     private MenuFundoView fundo;
 
-    // Prepara o fundo, as dificuldades e os eventos iniciais.
+    /**
+     * Inicializa o fundo animado, preenche as opções de dificuldade (com
+     * {@link Dificuldade#MEDIO} selecionada por omissão) e configura a limpeza
+     * da mensagem de erro ao digitar no campo de nome.
+     */
     @FXML
     private void initialize() {
         fundo = new MenuFundoView();
@@ -42,7 +50,14 @@ public class MenuController {
         txtNome.setOnKeyTyped(evento -> mostrarErro(null));
     }
 
-    // Repõe valores iniciais no nome e na dificuldade.
+    /**
+     * Configura os valores iniciais do nome do jogador e da dificuldade no menu,
+     * limpando qualquer mensagem de erro visível.
+     *
+     * @param nomeJogador nome a preencher no campo de texto, ou {@code null} para limpar
+     * @param dificuldade dificuldade a selecionar na caixa de opções, ou {@code null}
+     *                    para manter a seleção atual
+     */
     public void configurar(String nomeJogador, Dificuldade dificuldade) {
         if (nomeJogador == null) {
             txtNome.setText("");
@@ -55,7 +70,11 @@ public class MenuController {
         }
     }
 
-    // Valida os dados e inicia a partida.
+    /**
+     * Valida os dados introduzidos, cria uma nova {@link PartidaJogo}, interrompe
+     * a animação de fundo e abre o ecrã principal de jogo. Caso a validação falhe,
+     * apresenta a mensagem de erro ao utilizador.
+     */
     @FXML
     private void onIniciar() {
         try {
@@ -69,7 +88,11 @@ public class MenuController {
         }
     }
 
-    // Mostra ou esconde a mensagem de erro.
+    /**
+     * Apresenta ou oculta a etiqueta de erro no menu.
+     *
+     * @param mensagem texto de erro a exibir, ou {@code null} para ocultar e limpar
+     */
     private void mostrarErro(String mensagem) {
         if (mensagem == null) {
             lblErro.setText("");
@@ -82,7 +105,9 @@ public class MenuController {
         }
     }
 
-    // Encerra a aplicação.
+    /**
+     * Encerra a aplicação JavaFX.
+     */
     @FXML
     private void onSair() {
         Platform.exit();
