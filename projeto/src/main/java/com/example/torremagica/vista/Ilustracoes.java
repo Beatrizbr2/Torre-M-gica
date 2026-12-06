@@ -75,7 +75,7 @@ public final class Ilustracoes {
             case "Dardos Envenenados" -> dardos(f);
             case "Poção Pequena" -> pocaoPequena(f);
             case "Elixir Mágico" -> elixir(f);
-            case "Troll da Ponte" -> troll(f);
+            case "Troll" -> troll(f);
             case "Fada Madrinha" -> fada(f);
             case "Portal Mágico" -> portal(f);
             case "Esfinge" -> esfinge(f);
@@ -476,7 +476,7 @@ public final class Ilustracoes {
     // Cartas novas
 
     /**
-     * Adiciona as formas vetoriais do Troll da Ponte com clava à lista indicada.
+     * Adiciona as formas vetoriais do Troll com clava à lista indicada.
      *
      * @param f lista de nós gráficos de destino
      */
