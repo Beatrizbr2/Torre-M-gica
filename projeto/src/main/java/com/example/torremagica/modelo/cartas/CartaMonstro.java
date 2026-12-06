@@ -79,21 +79,15 @@ public class CartaMonstro extends Carta implements CartaComEscolha {
     }
 
     /**
-     * Resolve a tentativa de fuga para o andar anterior, aplicando metade do dano
-     * (arredondada por defeito) apenas se o dado sair igual a {@code 1}.
-     *
+     * Resolve a fuga: o herói desce um andar, mas nunca perde vida.
      * @param valorDado valor obtido no dado
      * @return resultado da fuga com deslocamento {@code -1} e {@link EfeitoEspecial#FUGA}
      */
-    protected ResultadoCarta fugir(int valorDado) {
-        if (valorDado >= 2) {
-            return new ResultadoCarta(false, 0, 0, "Fugiste do " + getNome() + " sem um arranhão!",
-                    -1, EfeitoEspecial.FUGA);
-        }
-        int metade = dano / 2;
-        return new ResultadoCarta(false, 0, -metade, "Tentaste fugir, mas o " + getNome()
-                + " apanhou-te! Perdeste " + metade + " de vida.", -1, EfeitoEspecial.FUGA);
-    }
+   
+protected ResultadoCarta fugir(int valorDado) {
+    return new ResultadoCarta(false, 0, 0, "Fugiste do " + getNome() + " sem um arranhão!",
+            -1, EfeitoEspecial.FUGA);
+}
 
     /**
      * Devolve a pergunta apresentada ao jogador antes de lançar o dado.
