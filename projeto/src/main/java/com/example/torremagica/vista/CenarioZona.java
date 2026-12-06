@@ -28,7 +28,11 @@ import static com.example.torremagica.vista.Formas.elipse;
 import static com.example.torremagica.vista.Formas.linha;
 import static com.example.torremagica.vista.Formas.retangulo;
 
-// Gera camadas decorativas e animadas (fundo, parede e frente) para cada zona da torre.
+/**
+ * Gera e gere as camadas visuais decorativas e animadas ({@code fundo},
+ * {@code parede} e {@code frente}) associadas a cada {@link TemaZona} da torre,
+ * mantendo uma composição determinística por tema através de uma semente fixa.
+ */
 final class CenarioZona {
 
     // Três camadas de profundidade e controlo de animações ativas/desfasadas.
@@ -50,7 +54,22 @@ final class CenarioZona {
     private final double alturaAndar;
     private final int andares;
 
-    // Prepara os grupos gráficos e constrói o cenário correspondente ao tema da zona.
+    /**
+     * Inicializa as camadas gráficas com base nas coordenadas e dimensões da
+     * torre e constrói os elementos visuais correspondentes ao {@link TemaZona}
+     * indicado.
+     *
+     * @param tema        tema visual da zona a construir
+     * @param largura     largura total da área de cenário
+     * @param altura      altura total da área de cenário
+     * @param xTorre      coordenada X esquerda da estrutura da torre
+     * @param lTorre      largura da estrutura da torre
+     * @param yTopo       coordenada Y do topo da torre
+     * @param yBase       coordenada Y da base da torre
+     * @param yChao       coordenada Y do solo/chão envolvente
+     * @param alturaAndar altura vertical de cada andar
+     * @param andares     quantidade de andares representados na zona
+     */
     CenarioZona(TemaZona tema, double largura, double altura, double xTorre, double lTorre, double yTopo,
                 double yBase, double yChao, double alturaAndar, int andares) {
         this.largura = largura;
@@ -77,22 +96,38 @@ final class CenarioZona {
         }
     }
 
-    // Devolve a camada desenhada atrás da torre.
+    /**
+     * Devolve a camada gráfica desenhada atrás da torre.
+     *
+     * @return grupo da camada de fundo
+     */
     Group getFundo() {
         return fundo;
     }
 
-    // Devolve a camada desenhada sobre as paredes da torre.
+    /**
+     * Devolve a camada gráfica desenhada sobre as paredes da torre.
+     *
+     * @return grupo da camada de parede
+     */
     Group getParede() {
         return parede;
     }
 
-    // Devolve a camada desenhada à frente da torre para efeitos de clima/partículas.
+    /**
+     * Devolve a camada gráfica desenhada à frente da torre (para partículas e
+     * efeitos climáticos).
+     *
+     * @return grupo da camada frontal
+     */
     Group getFrente() {
         return frente;
     }
 
-    // Inicia todas as animações, retomando do ponto inicial desfasado quando definido.
+    /**
+     * Inicia todas as animações registadas para a zona, retomando do tempo
+     * inicial desfasado quando configurado.
+     */
     void iniciar() {
         for (Animation a : animacoes) {
             Duration inicio = inicios.get(a);
@@ -104,7 +139,9 @@ final class CenarioZona {
         }
     }
 
-    // Interrompe todas as animações ao abandonar a zona.
+    /**
+     * Interrompe todas as animações ativas desta zona.
+     */
     void parar() {
         for (Animation animacao : animacoes) {
             animacao.stop();
@@ -113,7 +150,12 @@ final class CenarioZona {
 
     // Zona 1 · Masmorras: hera, correntes e gotas de água
 
-    // Monta paisagem, correntes, grades e gotas a pingar das masmorras.
+    /**
+     * Constrói o cenário das masmorras com montanhas, hera, correntes, grades
+     * nas janelas e gotas a pingar animadas.
+     *
+     * @param t tema visual associado à zona
+     */
     private void masmorras(TemaZona t) {
         montanhas("M0 430 L30 380 L60 410 L95 360 L130 405 L170 370 L205 400 L230 385", t);
         hera(xTorre + 3, 130);
@@ -151,7 +193,12 @@ final class CenarioZona {
 
     // Zona 4 · Biblioteca: estantes, velas e livros a voar
 
-    // Monta estantes com lombadas coloridas, velas animadas, livros flutuantes e brilhos.
+    /**
+     * Constrói o cenário da biblioteca com estantes e lombadas, velas cintilantes,
+     * livros a flutuar e partículas brilhantes.
+     *
+     * @param t tema visual associado à zona
+     */
     private void biblioteca(TemaZona t) {
         montanhas("M0 440 Q40 405 80 430 Q130 400 170 425 Q205 410 230 425", t);
         String[] lombadas = {"#8e24aa", "#c62828", "#1565c0", "#2e7d32", "#f9a825", "#6d4c41"};
@@ -183,7 +230,12 @@ final class CenarioZona {
 
     // Zona 6 · Ponte do Troll: rio, ponte de pedra e musgo
 
-    // Monta o rio animado, pontes de pedra laterais, musgo, lanternas e manchas nas paredes.
+    /**
+     * Constrói o cenário da ponte com rio animado, pontes de pedra laterais,
+     * musgo, lanternas cintilantes e manchas nas paredes.
+     *
+     * @param t tema visual associado à zona
+     */
     private void ponte(TemaZona t) {
         montanhas("M0 430 L30 385 L60 412 L95 368 L130 408 L170 375 L205 402 L230 388", t);
         // Rio a correr à frente da torre
@@ -218,7 +270,12 @@ final class CenarioZona {
 
     // Zona 7 · Cripta Gelada: montanhas com neve, pingentes de gelo e neve
 
-    // Monta picos nevados, pinheiros, pingentes de gelo, geada e queda contínua de neve.
+    /**
+     * Constrói o cenário da cripta gelada com picos nevados, pinheiros, pingentes
+     * de gelo, geada nas janelas e queda contínua de neve.
+     *
+     * @param t tema visual associado à zona
+     */
     private void cripta(TemaZona t) {
         montanhas("M0 430 L30 380 L60 410 L95 360 L130 405 L170 370 L205 400 L230 385", t);
         // Neve nos picos
@@ -263,7 +320,12 @@ final class CenarioZona {
 
     // Zona 10 · Covil do Dragão: rochas afiadas, ouro e marcas de garras
 
-    // Monta serra rochosa, montes de ouro, marcas de garras, queimaduras, moedas e caveiras.
+    /**
+     * Constrói o cenário do covil do dragão com serra rochosa, montes de ouro,
+     * marcas de garras, queimaduras, moedas e caveiras.
+     *
+     * @param t tema visual associado à zona
+     */
     private void covil(TemaZona t) {
         montanhas("M0 420 L18 372 L32 405 L52 352 L70 400 L100 342 L125 395 L150 356 L175 400 L200 346 L215 390 "
                 + "L230 362", t);
@@ -293,17 +355,32 @@ final class CenarioZona {
 
     // Peças de desenho
 
-    // Calcula a coordenada Y do topo de um andar relativo à base da torre.
+    /**
+     * Calcula a coordenada Y do topo de um andar a partir da base da torre.
+     *
+     * @param andar número do andar (a partir de {@code 1})
+     * @return coordenada Y do topo do andar
+     */
     private double yAndar(int andar) {
         return yBase - andar * alturaAndar;
     }
 
-    // Fecha o perfil de montanhas até ao chão e adiciona ao fundo.
+    /**
+     * Fecha o perfil de montanhas até ao solo e adiciona-o à camada de fundo.
+     *
+     * @param cumes sequência de comandos SVG que define o contorno superior das montanhas
+     * @param t     tema visual que fornece a cor das montanhas
+     */
     private void montanhas(String cumes, TemaZona t) {
         fundo.getChildren().add(caminho(cumes + " L" + largura + " " + yChao + " L0 " + yChao + " Z", t.getMontanhas()));
     }
 
-    // Desenha uma trepadeira de hera com folhas alternadas na parede.
+    /**
+     * Desenha uma trepadeira de hera com folhas alternadas ao longo da parede.
+     *
+     * @param x           coordenada X base da trepadeira
+     * @param comprimento altura total da trepadeira em píxeis
+     */
     private void hera(double x, double comprimento) {
         parede.getChildren().add(linha("M" + x + " " + yBase + " C" + (x + 8) + " " + (yBase - comprimento * 0.3) + " "
                 + (x - 4) + " " + (yBase - comprimento * 0.6) + " " + (x + 6) + " " + (yBase - comprimento), "#2e7d32", 2));
@@ -313,7 +390,13 @@ final class CenarioZona {
         }
     }
 
-    // Desenha uma corrente pendente terminada numa argola.
+    /**
+     * Desenha uma corrente pendente composta por vários elos e uma argola final.
+     *
+     * @param x    coordenada X central da corrente
+     * @param y    coordenada Y inicial do topo da corrente
+     * @param elos número de elos da corrente
+     */
     private void corrente(double x, double y, int elos) {
         for (int i = 0; i < elos; i++) {
             Ellipse elo = new Ellipse(x, y + i * 4, i % 2 == 0 ? 1.6 : 1, 2.4);
@@ -329,7 +412,13 @@ final class CenarioZona {
         parede.getChildren().add(argola);
     }
 
-    // Desenha uma caveira escalada na parede.
+    /**
+     * Desenha uma caveira estilizada na camada de parede com a escala indicada.
+     *
+     * @param x      coordenada X central da caveira
+     * @param y      coordenada Y central da caveira
+     * @param escala fator de escala aplicado às dimensões da caveira
+     */
     private void caveira(double x, double y, double escala) {
         double s = escala;
         parede.getChildren().addAll(
@@ -339,7 +428,13 @@ final class CenarioZona {
                 circulo(x + 1.7 * s, y - 0.3 * s, 1.3 * s, "#2b2117"));
     }
 
-    // Desenha um escudo com rebordo e saliência central.
+    /**
+     * Desenha um escudo com contorno e rebite central.
+     *
+     * @param x   coordenada X central do escudo
+     * @param y   coordenada Y central do escudo
+     * @param cor cor de preenchimento principal do escudo
+     */
     private void escudo(double x, double y, String cor) {
         parede.getChildren().addAll(
                 caminho("M" + (x - 6) + " " + (y - 7) + " l12 0 l0 6 q0 6 -6 9 q-6 -3 -6 -9 Z", cor),
@@ -347,7 +442,12 @@ final class CenarioZona {
                 circulo(x, y - 1.5, 1.6, "#cfd8dc"));
     }
 
-    // Desenha uma vela com chama e halo luminoso a cintilar.
+    /**
+     * Desenha uma vela com chama e halo luminoso em animação de cintilação.
+     *
+     * @param x coordenada X central da vela
+     * @param y coordenada Y da base da vela
+     */
     private void vela(double x, double y) {
         parede.getChildren().add(retangulo(x - 2, y - 7, 4, 8, 1, "#fff8e1"));
         Node chama = elipse(x, y - 9.5, 1.6, 2.8, "#ffb300");
@@ -357,7 +457,15 @@ final class CenarioZona {
         piscar(luz, 500, 1, 0.5);
     }
 
-    // Desenha um livro aberto com páginas e linhas de texto.
+    /**
+     * Cria um grupo gráfico que representa um livro aberto com capa, páginas e
+     * linhas de texto.
+     *
+     * @param x   coordenada X central do livro
+     * @param y   coordenada Y central do livro
+     * @param cor cor da capa do livro
+     * @return grupo JavaFX com o desenho do livro aberto
+     */
     private Group livroAberto(double x, double y, String cor) {
         return new Group(
                 caminho("M" + x + " " + y + " l-8 -3 l0 8 l8 3 Z", cor),
@@ -365,7 +473,13 @@ final class CenarioZona {
                 linha("M" + (x - 6) + " " + (y - 1) + " l5 2 M" + (x + 6) + " " + (y - 1) + " l-5 2", "#fff8e1", 0.8));
     }
 
-    // Cria partículas cintilantes nas margens laterais da camada indicada.
+    /**
+     * Cria partículas cintilantes nas margens laterais da torre no grupo indicado.
+     *
+     * @param quantidade número de partículas a gerar
+     * @param cor        cor das partículas
+     * @param onde       grupo JavaFX onde as partículas serão adicionadas
+     */
     private void brilhos(int quantidade, String cor, Group onde) {
         for (int i = 0; i < quantidade; i++) {
             double x = r.nextBoolean() ? r.nextDouble() * (xTorre - 6) : xTorre + lTorre + 26 + r.nextDouble() * 12;
@@ -375,7 +489,14 @@ final class CenarioZona {
         }
     }
 
-    // Espalha pequenas flores coloridas ao longo do intervalo horizontal dado.
+    /**
+     * Espalha pequenas flores coloridas na camada de fundo dentro do intervalo
+     * horizontal especificado.
+     *
+     * @param y   coordenada Y base das flores
+     * @param de  limite horizontal esquerdo
+     * @param ate limite horizontal direito
+     */
     private void flores(double y, double de, double ate) {
         String[] cores = {"#f06292", "#fff176", "#ba68c8", "#ffffff", "#ff8a65"};
         for (double x = de + 3; x < ate; x += 7 + r.nextDouble() * 6) {
@@ -383,7 +504,15 @@ final class CenarioZona {
         }
     }
 
-    // Desenha um segmento de ponte em pedra com parapeito, luz e pilar central.
+    /**
+     * Desenha um segmento de ponte em pedra com parapeito, realce superior e
+     * pilar de suporte até ao solo.
+     *
+     * @param de  coordenada X inicial da ponte
+     * @param ate coordenada X final da ponte
+     * @param y   coordenada Y do tabuleiro da ponte
+     * @param t   tema visual que fornece as cores da pedra, luz e sombra
+     */
     private void ponteDePedra(double de, double ate, double y, TemaZona t) {
         double l = ate - de;
         fundo.getChildren().addAll(
@@ -395,7 +524,13 @@ final class CenarioZona {
         }
     }
 
-    // Desenha uma lanterna suspensa com vidro iluminado e aura cintilante.
+    /**
+     * Desenha uma lanterna suspensa com vidro iluminado e aura a cintilar na
+     * camada de parede.
+     *
+     * @param x coordenada X central da lanterna
+     * @param y coordenada Y do ponto de suspensão
+     */
     private void lanterna(double x, double y) {
         parede.getChildren().addAll(linha("M" + x + " " + y + " l0 3", "#5d4037", 1),
                 retangulo(x - 3, y + 3, 6, 7, 1.5, "#4e342e"));
@@ -405,7 +540,13 @@ final class CenarioZona {
         piscar(aura, 700, 1, 0.5);
     }
 
-    // Desenha um pinheiro com tronco, copa e neve no topo.
+    /**
+     * Desenha um pinheiro com tronco, copa e neve no topo na camada de fundo.
+     *
+     * @param x coordenada X central do pinheiro
+     * @param y coordenada Y da base do tronco no solo
+     * @param a altura total do pinheiro
+     */
     private void pinheiro(double x, double y, double a) {
         fundo.getChildren().addAll(
                 retangulo(x - 1.5, y - a * 0.2, 3, a * 0.2, 0, "#3e2723"),
@@ -415,7 +556,14 @@ final class CenarioZona {
                         + " " + (y - a * 0.62) + " Z", "#ffffff"));
     }
 
-    // Desenha um monte de moedas douradas com reflexos cintilantes.
+    /**
+     * Desenha um monte de ouro com moedas e pontos de brilho cintilantes na
+     * camada de fundo.
+     *
+     * @param x coordenada X central do monte
+     * @param y coordenada Y da base do monte
+     * @param l raio horizontal base do monte
+     */
     private void monteDeOuro(double x, double y, double l) {
         fundo.getChildren().add(caminho("M" + (x - l) + " " + y + " Q" + x + " " + (y - l * 0.9) + " " + (x + l) + " " + y
                 + " Z", "#ffb300"));
@@ -431,7 +579,12 @@ final class CenarioZona {
         }
     }
 
-    // Desenha três riscos paralelos simulando marcas de garras na parede.
+    /**
+     * Desenha três riscos diagonais paralelos simulando marcas de garras na parede.
+     *
+     * @param x coordenada X inicial do primeiro risco
+     * @param y coordenada Y inicial do primeiro risco
+     */
     private void garras(double x, double y) {
         parede.getChildren().add(linha("M" + x + " " + y + " l10 16 M" + (x + 5) + " " + (y - 1) + " l10 16 M"
                 + (x + 10) + " " + (y - 2) + " l10 16", "#00000066", 1.8));
@@ -439,7 +592,15 @@ final class CenarioZona {
 
     // Animações
 
-    // Cria uma transição de opacidade configurável.
+    /**
+     * Cria uma transição de opacidade configurada entre {@code de} e {@code ate}.
+     *
+     * @param n   nó gráfico alvo da transição
+     * @param ms  duração da transição em milissegundos
+     * @param de  opacidade inicial (entre {@code 0.0} e {@code 1.0})
+     * @param ate opacidade final (entre {@code 0.0} e {@code 1.0})
+     * @return instância configurada de {@link FadeTransition}
+     */
     private FadeTransition fade(Node n, double ms, double de, double ate) {
         FadeTransition f = new FadeTransition(Duration.millis(ms), n);
         f.setFromValue(de);
@@ -447,7 +608,15 @@ final class CenarioZona {
         return f;
     }
 
-    // Anima opacidade em ciclo infinito alternado com atraso inicial aleatório.
+    /**
+     * Regista uma animação contínua e alternada de opacidade com ponto de
+     * início desfasado aleatoriamente.
+     *
+     * @param n   nó gráfico a animar
+     * @param ms  duração de cada ciclo em milissegundos
+     * @param de  opacidade inicial
+     * @param ate opacidade final
+     */
     private void piscar(Node n, double ms, double de, double ate) {
         FadeTransition f = fade(n, ms, de, ate);
         f.setAutoReverse(true);
@@ -456,7 +625,14 @@ final class CenarioZona {
         inicios.put(f, Duration.millis(r.nextDouble() * ms));
     }
 
-    // Aplica um movimento contínuo de vaivém ao nó.
+    /**
+     * Regista um movimento contínuo de vaivém nos eixos X e Y para o nó indicado.
+     *
+     * @param n  nó gráfico a animar
+     * @param ms duração de cada deslocamento em milissegundos
+     * @param dx deslocamento relativo em X
+     * @param dy deslocamento relativo em Y
+     */
     private void flutuar(Node n, double ms, double dx, double dy) {
         TranslateTransition t = new TranslateTransition(Duration.millis(ms), n);
         t.setByX(dx);
@@ -466,7 +642,14 @@ final class CenarioZona {
         animacoes.add(t);
     }
 
-    // Anima partículas em queda contínua com ponto de partida desfasado.
+    /**
+     * Regista um movimento contínuo de queda/deslocamento com início desfasado.
+     *
+     * @param n  nó gráfico a animar
+     * @param ms duração de um ciclo completo em milissegundos
+     * @param dx deslocamento horizontal total do ciclo
+     * @param dy deslocamento vertical total do ciclo
+     */
     private void cairSempre(Node n, double ms, double dx, double dy) {
         TranslateTransition t = new TranslateTransition(Duration.millis(ms), n);
         t.setByX(dx);

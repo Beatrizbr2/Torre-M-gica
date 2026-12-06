@@ -27,7 +27,11 @@ import static com.example.torremagica.vista.Formas.circulo;
 import static com.example.torremagica.vista.Formas.elipse;
 import static com.example.torremagica.vista.Formas.retangulo;
 
-// Componente visual animado de um dado de 6 faces com salto, rotação e sombra.
+/**
+ * Componente visual JavaFX animado que representa um dado de {@code 6} faces com
+ * salto, rotação, alternância rápida de faces durante o lançamento, sombra
+ * dinâmica no solo e destaque visual para o valor {@code 1}.
+ */
 public final class DadoView extends Pane {
 
     // Dimensões base do cubo e margem de segurança para rotação e salto.
@@ -55,7 +59,10 @@ public final class DadoView extends Pane {
     private final Ellipse sombra;
     private final Random random = new Random();
 
-    // Constrói a estrutura visual do dado e inicia no estado desconhecido ("?").
+    /**
+     * Constrói a estrutura visual do dado (cubo, reflexo superior, pintas,
+     * indicador {@code ?} e sombra) e inicia no estado desconhecido.
+     */
     public DadoView() {
         double largura = LADO + 2 * MARGEM;
         double altura = LADO + 2 * MARGEM + 20;
@@ -86,13 +93,22 @@ public final class DadoView extends Pane {
         mostrarDesconhecido();
     }
 
-    // Limpa as pintas e exibe o ponto de interrogação antes do lançamento.
+    /**
+     * Limpa as pintas desenhadas e exibe o símbolo {@code ?} antes do lançamento
+     * ou quando o valor atual ainda não está definido.
+     */
     public void mostrarDesconhecido() {
         pintas.getChildren().clear();
         interrogacao.setVisible(true);
     }
 
-    // Desenha as pintas correspondentes ao valor indicado (1 a 6), destacando o 1 a vermelho.
+    /**
+     * Desenha as pintas correspondentes ao valor indicado (de {@code 1} a {@code 6}),
+     * destacando o {@code 1} a vermelho e com raio maior. Se o valor estiver fora
+     * do intervalo {@code [1, 6]}, limpa apenas as pintas.
+     *
+     * @param valor valor da face a apresentar (entre {@code 1} e {@code 6})
+     */
     public void mostrarValor(int valor) {
         interrogacao.setVisible(false);
         pintas.getChildren().clear();
@@ -106,7 +122,15 @@ public final class DadoView extends Pane {
         }
     }
 
-    // Executa a animação de lançamento em paralelo e fixa o valor final ao pousar.
+    /**
+     * Executa a animação paralela de lançamento do dado (troca rápida de faces,
+     * rotação, salto e contração da sombra), fixa {@code valorFinal} ao pousar
+     * com um pequeno efeito de escala e invoca {@code aoTerminar} quando a
+     * sequência conclui.
+     *
+     * @param valorFinal valor definitivo da face a exibir ao terminar a animação
+     * @param aoTerminar callback opcional executado após o pouso final (pode ser {@code null})
+     */
     public void rolar(int valorFinal, Runnable aoTerminar) {
         // Alterna faces rapidamente durante o movimento.
         Timeline trocarFaces = new Timeline(new KeyFrame(Duration.millis(65),

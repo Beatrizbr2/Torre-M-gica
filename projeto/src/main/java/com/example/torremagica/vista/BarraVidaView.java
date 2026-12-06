@@ -12,7 +12,12 @@ import javafx.util.Duration;
 // Fábrica auxiliar de retângulos estilizados
 import static com.example.torremagica.vista.Formas.retangulo;
 
-// Componente visual animado para a barra de vida do jogador.
+/**
+ * Componente visual JavaFX que representa a barra de vida animada do jogador,
+ * composta por uma calha de fundo, um preenchimento ajustável e uma faixa de
+ * brilho superior. Atualiza suavemente a largura e alterna a cor para vermelho
+ * quando a percentagem de vida desce até ao limiar de vida baixa.
+ */
 public final class BarraVidaView extends Pane {
 
     // Dimensões fixas, limiar de vida baixa e cores da barra.
@@ -26,7 +31,10 @@ public final class BarraVidaView extends Pane {
     private final Rectangle cheia;
     private final Rectangle brilho;
 
-    // Monta a barra com calha de fundo, preenchimento e destaque superior.
+    /**
+     * Cria uma barra de vida com dimensões fixas e inicializa as camadas visuais
+     * de fundo, preenchimento e brilho.
+     */
     public BarraVidaView() {
         setPrefSize(LARGURA, ALTURA);
         setMinSize(LARGURA, ALTURA);
@@ -38,7 +46,13 @@ public final class BarraVidaView extends Pane {
         getChildren().addAll(calha, cheia, brilho);
     }
 
-    // Limita a percentagem entre 0 e 1, anima a largura e altera a cor se estiver baixa.
+    /**
+     * Atualiza a barra para a percentagem de vida indicada, limitando o valor ao
+     * intervalo {@code [0, 1]}, animando a largura do preenchimento e do brilho e
+     * ajustando a cor conforme o limiar de vida baixa.
+     *
+     * @param percentagem fração da vida atual em relação à vida máxima (idealmente entre {@code 0.0} e {@code 1.0})
+     */
     public void setPercentagem(double percentagem) {
         double p = Math.max(0, Math.min(1, percentagem));
         double largura = LARGURA * p;
