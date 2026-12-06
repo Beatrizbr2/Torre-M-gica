@@ -3,72 +3,101 @@ package com.example.torremagica.modelo.herois;
 import com.example.torremagica.modelo.cartas.Carta;
 
 /**
- * Personagem escolhida pelo jogador. Cada herói tem uma habilidade especial,
- * implementada redefinindo um ou mais destes métodos (polimorfismo):
+ * Classe base abstrata que representa a personagem escolhida pelo jogador.
+ * Cada herói define a sua identidade e pode especializar comportamentos de forma
+ * polimórfica através da redefinição de métodos de gancho (hook methods):
  * <ul>
  *   <li>{@link #calcularVidaInicial(int)} – vida no início da partida;</li>
- *   <li>{@link #ajustarDado(int, Carta)} – bónus no dado contra certas cartas;</li>
- *   <li>{@link #ajustarCura(int)} – quanto recupera com poções e descanso;</li>
- *   <li>{@link #evitarDescida()} – se consegue evitar descer de andar.</li>
+ *   <li>{@link #ajustarDado(int, Carta)} – bónus ou ajuste no dado contra certas cartas;</li>
+ *   <li>{@link #ajustarCura(int)} – quantidade de vida recuperada com poções e descanso;</li>
+ *   <li>{@link #evitarDescida()} – capacidade de evitar descer de andar.</li>
  * </ul>
- * A partida chama estes métodos sem saber qual é o herói concreto.
+ * A partida invoca estes métodos através da referência abstrata {@code Heroi} sem
+ * depender da subclasse concreta.
  */
 public abstract class Heroi {
 
-    /** @return o nome da personagem */
+    /**
+     * Devolve o nome da personagem.
+     *
+     * @return nome do herói
+     */
     public abstract String getNome();
 
-    /** @return descrição curta da habilidade especial */
+    /**
+     * Devolve uma descrição curta da habilidade especial do herói.
+     *
+     * @return descrição da habilidade especial
+     */
     public abstract String getHabilidade();
 
-    /** @return o tipo de herói (usado para escolher o desenho) */
+    /**
+     * Devolve o tipo de herói associado a esta classe (utilizado, por exemplo,
+     * para selecionar a representação visual correspondente).
+     *
+     * @return {@link TipoHeroi} do herói
+     */
     public abstract TipoHeroi getTipo();
 
     /**
-     * Calcula a vida inicial a partir da vida base da dificuldade.
+     * Calcula a vida inicial a partir da vida base definida pela dificuldade.
+     * Por omissão, devolve a própria {@code vidaBase}.
      *
-     * @param vidaBase vida definida pela dificuldade
-     * @return a vida inicial deste herói
+     * @param vidaBase vida inicial definida pela dificuldade escolhida
+     * @return vida inicial calculada para este herói
      */
     public int calcularVidaInicial(int vidaBase) {
         return vidaBase;
     }
 
     /**
-     * Ajusta o valor do dado conforme a carta que está a enfrentar.
+     * Ajusta o valor obtido no dado conforme a carta em resolução. Por omissão,
+     * devolve {@code valorDado} sem alterações.
      *
-     * @param valorDado valor obtido no dado
-     * @param carta     carta a resolver
-     * @return o valor que conta para a carta
+     * @param valorDado valor resultante do lançamento do dado
+     * @param carta     carta atualmente a ser resolvida
+     * @return valor efetivo do dado a considerar na jogada
      */
     public int ajustarDado(int valorDado, Carta carta) {
         return valorDado;
     }
 
     /**
-     * Ajusta a vida recuperada (poções, fogueira).
+     * Ajusta a quantidade de vida recuperada em ações de cura (como poções ou
+     * fogueira). Por omissão, devolve o valor {@code cura} original.
      *
-     * @param cura vida que a carta dá
-     * @return a vida que o herói recupera
+     * @param cura quantidade de vida base a recuperar
+     * @return quantidade final de vida recuperada pelo herói
      */
     public int ajustarCura(int cura) {
         return cura;
     }
 
     /**
-     * Pergunta ao herói se consegue evitar descer de andar desta vez.
+     * Indica se o herói consegue impedir uma descida de andar numa jogada que
+     * faria recuar. Por omissão, devolve {@code false}.
      *
-     * @return {@code true} se o herói fica no mesmo andar em vez de descer
+     * @return {@code true} se evitar descer de andar, {@code false} caso contrário
      */
     public boolean evitarDescida() {
         return false;
     }
 
-    /** @return informação extra sobre o estado do herói (vazio se não houver) */
+    /**
+     * Devolve informação textual adicional sobre o estado atual do herói, ou uma
+     * string vazia caso não exista estado ativo a assinalar.
+     *
+     * @return descrição do estado atual do herói
+     */
     public String getEstado() {
         return "";
     }
 
+    /**
+     * Devolve a representação textual do herói, correspondente ao seu nome.
+     *
+     * @return nome do herói
+     */
     @Override
     public String toString() {
         return getNome();

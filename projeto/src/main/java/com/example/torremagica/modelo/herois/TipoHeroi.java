@@ -1,28 +1,32 @@
 package com.example.torremagica.modelo.herois;
 
-/**
- * Tipos de herói do jogo. O jogador começa como {@link #APRENDIZ} e compra os
- * outros nas lojas dos acampamentos. Cada tipo sabe o seu preço base e sabe
- * criar o seu objeto {@link Heroi} (uma pequena "fábrica").
+/**Enumeração que define os tipos de {@link Heroi} disponíveis na Torre Mágica.
+ * O jogador inicia a partida como {@link #APRENDIZ} e pode adquirir heróis
+ * superiores nas lojas dos acampamentos. Cada valor associa um preço base em
+ * pontos e atua como fábrica concreta para instanciar o respetivo {@link Heroi}.
  */
 public enum TipoHeroi {
-    /** O herói inicial, sem habilidade. */
+    /** Herói inicial da partida, sem habilidade especial. */
     APRENDIZ(0),
-    /** Cavaleiro: mais vida. */
+    /** Herói da classe {@link Cavaleiro}, com bónus de vida máxima. */
     CAVALEIRO(800),
-    /** Arqueira: +1 no dado contra monstros. */
+    /** Herói da classe {@link Arqueira}, com bónus de {@code +1} no dado contra monstros comuns. */
     ARQUEIRA(1800),
-    /** Mago: curas a dobrar e escudos mágicos. */
+    /** Herói da classe {@link Mago}, com curas a dobrar e escudos mágicos. */
     MAGO(3000);
 
     private final int precoBase;
 
+    /**Inicializa o tipo de herói com o seu preço base em pontos.
+     *
+     * @param precoBase preço base na loja antes da aplicação do multiplicador da dificuldade
+     */
     TipoHeroi(int precoBase) {
         this.precoBase = precoBase;
     }
 
-    /**
-     * Preço do herói na loja antes do multiplicador da dificuldade.
+    /**Devolve o preço base do herói na loja, antes de aplicar o multiplicador da
+     * dificuldade.
      *
      * @return preço base em pontos
      */
@@ -30,10 +34,10 @@ public enum TipoHeroi {
         return precoBase;
     }
 
-    /**
-     * Cria um herói novo deste tipo.
+    /**Cria e devolve uma nova instância concreta de {@link Heroi} correspondente
+     * a este tipo.
      *
-     * @return o herói
+     * @return nova instância de {@link Heroi} (por omissão, {@link Aprendiz})
      */
     public Heroi criar() {
         if (this == CAVALEIRO) {
