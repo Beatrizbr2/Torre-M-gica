@@ -43,7 +43,12 @@ import static com.example.torremagica.vista.Estilos.TEXTO_SECUNDARIO;
 import static com.example.torremagica.vista.Formas.circulo;
 import static com.example.torremagica.vista.Formas.retangulo;
 
-// Modal paginado do livro de regras com navegação por botões, setas do teclado, ESC e clique fora.
+/**
+ * Modal paginado em {@link StackPane} que apresenta o livro de regras da Torre
+ * Mágica sincronizado com constantes e entidades do modelo, com navegação por
+ * botões, indicadores de página clicáveis, setas do teclado, tecla
+ * {@link KeyCode#ESCAPE} e clique no fundo escurecido.
+ */
 public final class RegrasView extends StackPane {
 
     // Títulos das páginas exibidos no subtítulo do cabeçalho.
@@ -61,7 +66,12 @@ public final class RegrasView extends StackPane {
     private final Node[] paginas;
     private int paginaAtual = 0;
 
-    // Constrói as páginas, configura o layout modal e regista atalhos de teclado e fecho.
+    /**
+     * Constrói o livro de regras, inicializa as páginas, configura o painel
+     * modal e regista os atalhos de teclado e fecho.
+     *
+     * @param raiz contentor {@link StackPane} onde a sobreposição é apresentada
+     */
     private RegrasView(StackPane raiz) {
         this.raiz = raiz;
         setBackground(Estilos.fundo("#080514b8", 0));
@@ -96,7 +106,12 @@ public final class RegrasView extends StackPane {
         mostrarPagina(0, 0);
     }
 
-    // Abre o livro de regras sobre a raiz indicada caso ainda não exista uma instância aberta.
+    /**
+     * Abre o livro de regras sobre {@code raiz} caso não exista já uma
+     * instância de {@link RegrasView} ativa.
+     *
+     * @param raiz contentor {@link StackPane} onde a janela será inserida
+     */
     public static void mostrar(StackPane raiz) {
         for (Node n : raiz.getChildren()) {
             if (n instanceof RegrasView) {
@@ -111,7 +126,10 @@ public final class RegrasView extends StackPane {
 
     // Abrir, fechar e mudar de página
 
-    // Esbate a sobreposição e remove-a da raiz quando termina.
+    /**
+     * Esbate a sobreposição e remove-a de {@code raiz} quando a transição
+     * termina.
+     */
     private void fechar() {
         FadeTransition sair = new FadeTransition(Duration.millis(180), this);
         sair.setToValue(0);
@@ -119,7 +137,10 @@ public final class RegrasView extends StackPane {
         sair.play();
     }
 
-    // Anima a entrada combinando opacidade do fundo e escala do painel.
+    /**
+     * Anima a entrada do livro combinando o esbatimento do fundo e a escala do
+     * painel central.
+     */
     private void animarEntrada() {
         FadeTransition aparecer = new FadeTransition(Duration.millis(200), this);
         aparecer.setFromValue(0);
@@ -132,7 +153,12 @@ public final class RegrasView extends StackPane {
         new ParallelTransition(aparecer, crescer).play();
     }
 
-    // Valida o índice de destino e navega na direção correspondente.
+    /**
+     * Valida o índice de página pretendido e navega nessa direção, ignorando
+     * índices fora dos limites ou a página já ativa.
+     *
+     * @param pagina índice da página de destino (baseado em 0)
+     */
     private void irPara(int pagina) {
         if (pagina < 0 || pagina >= paginas.length || pagina == paginaAtual) {
             return;
@@ -145,7 +171,14 @@ public final class RegrasView extends StackPane {
         mostrarPagina(pagina, direcao);
     }
 
-    // Atualiza a página visível, indicadores de progresso, botões e transição horizontal.
+    /**
+     * Atualiza a página exibida, o subtítulo, os indicadores de paginação, os
+     * botões de navegação e a animação horizontal de transição.
+     *
+     * @param pagina  índice da página a apresentar
+     * @param direcao sentido do deslize ({@code 1} para a direita, {@code -1}
+     *                para a esquerda ou {@code 0} sem animação)
+     */
     private void mostrarPagina(int pagina, int direcao) {
         Node conteudo = paginas[pagina];
         areaPagina.getChildren().setAll(conteudo);
@@ -189,7 +222,12 @@ public final class RegrasView extends StackPane {
 
     // Cabeçalho e rodapé
 
-    // Cria a barra superior com ilustração do dragão, título, página atual e botão fechar.
+    /**
+     * Cria o cabeçalho do livro com ilustração do dragão, título, título da
+     * página atual e botão de fechar.
+     *
+     * @return nó gráfico {@link Node} correspondente ao cabeçalho
+     */
     private Node criarCabecalho() {
         Label titulo = new Label("Livro de Regras");
         Estilos.texto(titulo, OURO, 26, true);
@@ -213,7 +251,12 @@ public final class RegrasView extends StackPane {
         return cabecalho;
     }
 
-    // Cria a barra inferior com navegação anterior/seguinte e indicadores de página.
+    /**
+     * Cria o rodapé do livro com os botões de navegação anterior/seguinte e os
+     * indicadores de posição das páginas.
+     *
+     * @return nó gráfico {@link Node} correspondente ao rodapé
+     */
     private Node criarRodape() {
         Estilos.botaoSecundario(btnAnterior);
         btnAnterior.setOnAction(e -> irPara(paginaAtual - 1));
@@ -237,7 +280,12 @@ public final class RegrasView extends StackPane {
 
     // Páginas
 
-    // Página 1: resumo do objetivo final e fluxo de cada andar.
+    /**
+     * Constrói a primeira página com o objetivo final do jogo e o fluxo de
+     * resolução em cada andar.
+     *
+     * @return nó gráfico {@link Node} da página do objetivo
+     */
     private Node paginaObjetivo() {
         Label texto = texto("A princesa está presa no andar " + PartidaJogo.TOTAL_ANDARES + ", guardada pelo "
                 + "Dragão Ancião. Começas como Aprendiz: sobe a torre, junta pontos, compra heróis nos "
@@ -262,7 +310,13 @@ public final class RegrasView extends StackPane {
         return new VBox(14, seccao("Objetivo"), objetivo, seccao("Em cada andar"), passos, dica);
     }
 
-    // Página 4: regras base das quatro categorias principais de cartas.
+    /**
+     * Constrói a página com as regras base das quatro categorias principais de
+     * cartas ({@link TipoCarta#MONSTRO}, {@link TipoCarta#ARMADILHA},
+     * {@link TipoCarta#TESOURO} e {@link TipoCarta#POCAO}).
+     *
+     * @return nó gráfico {@link Node} da página das cartas
+     */
     private Node paginaCartas() {
         GridPane grelha = new GridPane();
         grelha.setHgap(14);
@@ -280,7 +334,12 @@ public final class RegrasView extends StackPane {
         return new VBox(14, seccao("As cartas"), grelha);
     }
 
-    // Página 3: lista os heróis disponíveis, preços base, habilidades e regras na loja.
+    /**
+     * Constrói a página que lista os {@link TipoHeroi} disponíveis, respetivos
+     * preços base, habilidades e regras de aquisição na loja.
+     *
+     * @return nó gráfico {@link Node} da página dos heróis
+     */
     private Node paginaPersonagens() {
         VBox lista = new VBox(8);
         for (TipoHeroi tipo : TipoHeroi.values()) {
@@ -305,7 +364,12 @@ public final class RegrasView extends StackPane {
         return new VBox(10, seccao("Os heróis"), lista, dica);
     }
 
-    // Página 2: zonas da torre, acampamentos de checkpoint/loja e perda de vidas.
+    /**
+     * Constrói a página com as {@link ZonaTorre}, o funcionamento dos
+     * acampamentos de checkpoint/loja e a mecânica de perda de vidas.
+     *
+     * @return nó gráfico {@link Node} da página da torre e acampamentos
+     */
     private Node paginaTorre() {
         GridPane zonas = new GridPane();
         zonas.setHgap(10);
@@ -337,7 +401,11 @@ public final class RegrasView extends StackPane {
         return new VBox(12, seccao(ZonaTorre.values().length + " zonas, cada uma mais perigosa e mais valiosa"), zonas, grelha);
     }
 
-    // Página 5: mecânicas específicas das cartas especiais e chefes.
+    /**
+     * Constrói a página dedicada às cartas especiais e chefes da torre.
+     *
+     * @return nó gráfico {@link Node} da página de cartas especiais
+     */
     private Node paginaEspeciais() {
         GridPane grelha = new GridPane();
         grelha.setHgap(12);
@@ -367,7 +435,12 @@ public final class RegrasView extends StackPane {
         return new VBox(12, seccao("Cartas especiais"), grelha);
     }
 
-    // Página 6: dicas estratégicas de combate, probabilidade do dado, bênção e ranking.
+    /**
+     * Constrói a página com recomendações estratégicas sobre combate, dado,
+     * bênção e ranking.
+     *
+     * @return nó gráfico {@link Node} da página de estratégia
+     */
     private Node paginaEstrategia() {
         GridPane grelha = new GridPane();
         grelha.setHgap(14);
@@ -386,7 +459,12 @@ public final class RegrasView extends StackPane {
         return new VBox(12, seccao("Estratégia"), grelha);
     }
 
-    // Página 7: tabela comparativa de dificuldades, cálculo de pontuação e condições de fim.
+    /**
+     * Constrói a página com a tabela de {@link Dificuldade}, regras de
+     * pontuação e condições de vitória ou derrota.
+     *
+     * @return nó gráfico {@link Node} da página de dificuldade e pontuação
+     */
     private Node paginaDificuldade() {
         GridPane tabela = new GridPane();
         tabela.setBackground(Estilos.fundo("#ffffff0d", 10));
@@ -434,14 +512,28 @@ public final class RegrasView extends StackPane {
 
     // Peças reutilizadas nas páginas
 
-    // Cria um título de secção em maiúsculas e cor dourada.
+    /**
+     * Cria um título de secção formatado em maiúsculas e cor dourada.
+     *
+     * @param titulo texto da secção
+     * @return etiqueta {@link Label} estilizada
+     */
     private Label seccao(String titulo) {
         Label l = new Label(titulo.toUpperCase());
         Estilos.texto(l, OURO, 13, true);
         return l;
     }
 
-    // Cria um cartão horizontal numerado para os passos de cada andar.
+    /**
+     * Cria um cartão horizontal numerado para representar uma etapa do fluxo de
+     * cada andar.
+     *
+     * @param numero    indicador numérico do passo
+     * @param icone     nó ilustrativo associado ao passo
+     * @param titulo    título curto da etapa
+     * @param descricao explicação sucinta da etapa
+     * @return nó gráfico {@link Node} do cartão de passo
+     */
     private Node passo(String numero, Node icone, String titulo, String descricao) {
         Label n = new Label(numero);
         Estilos.texto(n, Estilos.ROXO_ESCURO, 14, true);
@@ -461,7 +553,14 @@ public final class RegrasView extends StackPane {
         return caixa;
     }
 
-    // Cria um cartão de tipo de carta com ilustração, nome temático e resumo de mecânica.
+    /**
+     * Cria um cartão informativo para um {@link TipoCarta} com ilustração, nome
+     * e resumo das regras correspondentes.
+     *
+     * @param tipo      tipo de carta a ilustrar
+     * @param descricao resumo das regras de resolução do tipo de carta
+     * @return nó gráfico {@link Node} do cartão de tipo de carta
+     */
     private Node carta(TipoCarta tipo, String descricao) {
         Label nome = new Label(tipo.getNome().toUpperCase());
         Estilos.texto(nome, Estilos.BRANCO, 15, true);
@@ -477,7 +576,16 @@ public final class RegrasView extends StackPane {
         return caixa;
     }
 
-    // Cria um bloco informativo com título, texto e fundo/borda personalizados.
+    /**
+     * Cria um bloco informativo com título, descrição e cores de fundo e borda
+     * configuráveis.
+     *
+     * @param titulo    título do bloco
+     * @param descricao texto explicativo do bloco
+     * @param cor       cor de fundo em formato hexadecimal/CSS
+     * @param corBorda  cor da borda em formato hexadecimal/CSS (ou {@code null})
+     * @return contentor {@link VBox} estilizado
+     */
     private VBox bloco(String titulo, String descricao, String cor, String corBorda) {
         Label t = new Label(titulo);
         Estilos.texto(t, Estilos.BRANCO, 14, true);
@@ -486,13 +594,28 @@ public final class RegrasView extends StackPane {
         return b;
     }
 
-    // Aplica fundo, borda arredondada e preenchimento interno padrão a um Region.
+    /**
+     * Aplica preenchimento interno padrão, fundo e borda arredondada a um
+     * {@link Region}.
+     *
+     * @param r        região a estilizar
+     * @param cor      cor de fundo em formato hexadecimal/CSS
+     * @param corBorda cor da borda em formato hexadecimal/CSS (ou {@code null})
+     */
     private static void caixa(Region r, String cor, String corBorda) {
         Estilos.caixa(r, cor, corBorda, 10);
         r.setPadding(new Insets(10, 12, 10, 12));
     }
 
-    // Cria uma célula estilizada para a tabela de dificuldades.
+    /**
+     * Cria uma célula estilizada para a tabela de níveis de dificuldade.
+     *
+     * @param s       texto a apresentar na célula
+     * @param cor     cor do texto em formato hexadecimal/CSS
+     * @param tamanho tamanho da fonte
+     * @param negrito {@code true} para aplicar negrito, {@code false} caso contrário
+     * @return etiqueta {@link Label} configurada como célula
+     */
     private static Label celula(String s, String cor, double tamanho, boolean negrito) {
         Label l = new Label(s);
         Estilos.texto(l, cor, tamanho, negrito);
@@ -501,7 +624,12 @@ public final class RegrasView extends StackPane {
         return l;
     }
 
-    // Desenha uma miniatura de carta virada para baixo com ponto de interrogação.
+    /**
+     * Desenha uma miniatura de carta virada para baixo com ponto de
+     * interrogação.
+     *
+     * @return nó gráfico {@link Node} da carta virada para baixo
+     */
     private Node versoCarta() {
         Label interrogacao = new Label("?");
         Estilos.texto(interrogacao, OURO, 18, true);
@@ -512,7 +640,11 @@ public final class RegrasView extends StackPane {
         return carta;
     }
 
-    // Desenha uma face de dado em miniatura mostrando o valor 5.
+    /**
+     * Desenha uma face de dado em miniatura com cinco pontos (valor 5).
+     *
+     * @return nó gráfico {@link Node} da face do dado
+     */
     private Node dado() {
         return new Group(
                 retangulo(0, 0, 40, 40, 12, "#fdfdfd"),
@@ -521,7 +653,14 @@ public final class RegrasView extends StackPane {
                 circulo(11, 29, 4, "#1d1633"), circulo(29, 29, 4, "#1d1633"));
     }
 
-    // Cria um Label com quebra de linha automática e altura preferida garantida.
+    /**
+     * Cria um {@link Label} com quebra de linha automática e altura mínima igual
+     * à altura preferida.
+     *
+     * @param s       texto da etiqueta
+     * @param tamanho tamanho da fonte
+     * @return etiqueta {@link Label} configurada
+     */
     private static Label texto(String s, double tamanho) {
         Label l = new Label(s);
         l.setWrapText(true);
@@ -530,7 +669,13 @@ public final class RegrasView extends StackPane {
         return l;
     }
 
-    // Cria uma restrição de largura percentual para colunas de GridPane.
+    /**
+     * Cria uma restrição de largura percentual para colunas de um
+     * {@link GridPane}.
+     *
+     * @param percentagem percentagem de largura da coluna
+     * @return instância configurada de {@link ColumnConstraints}
+     */
     private static ColumnConstraints coluna(double percentagem) {
         ColumnConstraints c = new ColumnConstraints();
         c.setPercentWidth(percentagem);

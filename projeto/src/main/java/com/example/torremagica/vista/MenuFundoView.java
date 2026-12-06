@@ -34,11 +34,17 @@ import static com.example.torremagica.vista.Formas.elipse;
 import static com.example.torremagica.vista.Formas.linha;
 import static com.example.torremagica.vista.Formas.retangulo;
 
-// Cenário noturno animado do menu inicial, escalado para preencher toda a janela.
+/**
+ * Painel JavaFX que desenha e anima o cenário noturno do menu inicial da Torre
+ * Mágica numa grelha base de {@value #LARGURA}x{@value #ALTURA}, escalando-o em
+ * modo de cobertura total ({@code cover}) para preencher a área disponível sem
+ * forçar o redimensionamento da janela hospedeira.
+ */
 public final class MenuFundoView extends Pane {
 
-    // Dimensões de referência da grelha de desenho antes do escalonamento.
+    /** Largura de referência da grelha de desenho antes da aplicação da escala. */
     public static final double LARGURA = 960;
+    /** Altura de referência da grelha de desenho antes da aplicação da escala. */
     public static final double ALTURA = 600;
 
     // Coordenadas base da torre e do chão na cena.
@@ -53,7 +59,11 @@ public final class MenuFundoView extends Pane {
     private final List<Animation> animacoes = new ArrayList<>();
     private final Random random = new Random(11);
 
-    // Constrói todas as camadas visuais, configura o recorte à janela e inicia as animações.
+    /**
+     * Constrói todas as camadas visuais do cenário noturno, configura o recorte à
+     * área do painel, regista os ouvintes de redimensionamento e inicia as
+     * animações contínuas.
+     */
     public MenuFundoView() {
         cena.getTransforms().add(escala);
         getChildren().add(cena);
@@ -87,14 +97,20 @@ public final class MenuFundoView extends Pane {
         }
     }
 
-    // Interrompe todas as animações ativas ao sair do menu.
+    /**
+     * Interrompe todas as animações registadas neste cenário, normalmente ao
+     * abandonar o menu inicial.
+     */
     public void parar() {
         for (Animation animacao : animacoes) {
             animacao.stop();
         }
     }
 
-    // Calcula a escala de cobertura total (cover) e centra a cena no painel.
+    /**
+     * Calcula o fator de escala de cobertura total ({@code cover}) para as
+     * dimensões atuais do painel e centra a cena escalada.
+     */
     private void ajustarEscala() {
         double s = Math.max(getWidth() / LARGURA, getHeight() / ALTURA);
         escala.setX(s);
@@ -103,14 +119,20 @@ public final class MenuFundoView extends Pane {
         cena.setLayoutY((getHeight() - ALTURA * s) / 2);
     }
 
-    // Adiciona um ou mais nós à cena principal.
+    /**
+     * Adiciona um ou mais nós gráficos à cena principal.
+     *
+     * @param nos nós a acrescentar ao grupo da cena
+     */
     private void adicionar(Node... nos) {
         cena.getChildren().addAll(nos);
     }
 
     // Céu, lua e estrelas
 
-    // Desenha o céu noturno com gradiente vertical roxo-escuro.
+    /**
+     * Desenha o céu noturno com um gradiente vertical roxo-escuro.
+     */
     private void desenharCeu() {
         Rectangle ceu = new Rectangle(LARGURA, ALTURA);
         ceu.setFill(new LinearGradient(0, 0, 0, 1, true, CycleMethod.NO_CYCLE,
@@ -120,7 +142,9 @@ public final class MenuFundoView extends Pane {
         adicionar(ceu);
     }
 
-    // Desenha a lua com halo radial e crateras.
+    /**
+     * Desenha a lua com halo de luminosidade radial e crateras na superfície.
+     */
     private void desenharLua() {
         Circle brilho = new Circle(760, 130, 150);
         brilho.setFill(new RadialGradient(0, 0, 0.5, 0.5, 0.5, true, CycleMethod.NO_CYCLE,
@@ -134,7 +158,10 @@ public final class MenuFundoView extends Pane {
                 circulo(748, 158, 5, "#e3dcc4"));
     }
 
-    // Distribui estrelas cintilantes e estrelas maiores em cruz no céu.
+    /**
+     * Distribui estrelas pontuais e estrelas maiores em cruz pelo céu, aplicando
+     * cintilação a parte delas.
+     */
     private void desenharEstrelas() {
         for (int i = 0; i < 110; i++) {
             double x = random.nextDouble() * LARGURA;
@@ -158,7 +185,9 @@ public final class MenuFundoView extends Pane {
         }
     }
 
-    // Desenha duas camadas de montanhas com neve nos picos mais altos.
+    /**
+     * Desenha duas camadas de montanhas e manchas de neve nos picos mais altos.
+     */
     private void desenharMontanhas() {
         adicionar(caminho("M0 420 L90 330 L150 370 L250 280 L340 360 L420 310 L520 380 L610 300 "
                 + "L700 350 L790 290 L880 340 L960 310 L960 600 L0 600 Z", "#2a1f52"));
@@ -169,7 +198,13 @@ public final class MenuFundoView extends Pane {
         adicionar(caminho("M790 290 L774 306 L786 304 L794 310 L802 302 L808 306 Z", "#4a3f7a"));
     }
 
-    // Cria faixas de nevoeiro desfocado com deslocamento horizontal contínuo.
+    /**
+     * Cria faixas de nevoeiro com desfoque gaussiano e movimento horizontal
+     * contínuo na altura indicada.
+     *
+     * @param y         coordenada Y base da faixa de nevoeiro
+     * @param opacidade opacidade base aplicada a cada nuvem de nevoeiro
+     */
     private void desenharNevoeiro(double y, double opacidade) {
         for (int i = 0; i < 4; i++) {
             Node nuvem = elipse(120 + i * 260, y + (i % 2) * 18, 200, 30, "#ffffff");
@@ -187,7 +222,10 @@ public final class MenuFundoView extends Pane {
 
     // Dragão a voar em frente à lua
 
-    // Desenha um dragão a atravessar o céu com bater de asas e ondulação vertical.
+    /**
+     * Desenha uma silhueta de dragão a atravessar o céu com bater de asas,
+     * travessia horizontal cíclica e ondulação vertical.
+     */
     private void desenharDragaoAVoar() {
         String cor = "#140d2b";
         Node asaLonge = caminho("M58 56 L46 26 L54 32 L58 20 L64 34 L72 28 L70 56 Z", cor);
@@ -234,7 +272,10 @@ public final class MenuFundoView extends Pane {
 
     // Torre com o Dragão Ancião
 
-    // Desenha a torre com tijolos, ameias, janelas cintilantes, princesa e Dragão Ancião no topo.
+    /**
+     * Desenha a torre com tijolos, ameias, janelas cintilantes, a princesa no
+     * topo e o Dragão Ancião animado.
+     */
     private void desenharTorre() {
         double xd = X_TORRE + LARGURA_TORRE;
         adicionar(caminho("M" + X_TORRE + " " + Y_TOPO_TORRE + " L" + xd + " " + Y_TOPO_TORRE
@@ -301,7 +342,10 @@ public final class MenuFundoView extends Pane {
 
     // Chão, herói e pirilampos
 
-    // Desenha camadas de relva, caminho de terra e tufos de erva na base.
+    /**
+     * Desenha as camadas de relva, o caminho de terra e os tufos de erva na
+     * base da cena.
+     */
     private void desenharChao() {
         adicionar(caminho("M0 548 C160 530 300 560 480 548 C640 536 800 520 960 540 L960 600 L0 600 Z", "#1b2a22"));
         adicionar(caminho("M0 572 C200 560 380 584 560 570 C720 560 860 562 960 570 L960 600 L0 600 Z", "#142019"));
@@ -316,7 +360,9 @@ public final class MenuFundoView extends Pane {
         adicionar(linha(erva.toString(), "#2e4a36", 2));
     }
 
-    // Desenha o promontório e o herói voltado para a torre.
+    /**
+     * Desenha o promontório rochoso e o herói posicionado frente à torre.
+     */
     private void desenharHeroi() {
         adicionar(caminho("M770 600 L790 520 L820 496 L880 492 L920 510 L950 560 L960 600 Z", "#2b2440"));
         adicionar(caminho("M820 496 L880 492 L920 510 L890 506 L850 510 Z", "#3c3358"));
@@ -327,7 +373,10 @@ public final class MenuFundoView extends Pane {
         adicionar(heroi);
     }
 
-    // Cria pirilampos luminosos com cintilação e movimento errante suave.
+    /**
+     * Cria pirilampos luminosos com halo desfocado, cintilação e deslocamento
+     * errante suave.
+     */
     private void desenharPirilampos() {
         for (int i = 0; i < 14; i++) {
             double x = 260 + random.nextDouble() * 520;
@@ -348,7 +397,14 @@ public final class MenuFundoView extends Pane {
         }
     }
 
-    // Cria uma animação infinita de vaivém na opacidade de um nó.
+    /**
+     * Configura e regista uma animação contínua de vaivém na opacidade de um
+     * nó gráfico.
+     *
+     * @param no               nó a animar
+     * @param milissegundos    duração de cada transição de opacidade em milissegundos
+     * @param opacidadeMinima limite inferior da opacidade durante a animação
+     */
     private void piscar(Node no, double milissegundos, double opacidadeMinima) {
         FadeTransition f = new FadeTransition(Duration.millis(milissegundos), no);
         f.setFromValue(no.getOpacity());

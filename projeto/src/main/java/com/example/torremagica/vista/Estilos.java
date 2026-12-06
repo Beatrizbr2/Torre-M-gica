@@ -31,69 +31,150 @@ import javafx.scene.text.FontPosture;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
 
-// Centraliza a estilização programática do jogo (sem CSS), mapeando classes FXML para nós JavaFX.
+/**
+ * Classe utilitária final que centraliza a estilização programática da interface
+ * JavaFX da Torre Mágica (sem folhas CSS externas), aplicando cores, gradientes,
+ * bordas, sombras, botões interativos e mapeando as classes de estilo
+ * ({@code styleClass}) declaradas nos ficheiros FXML.
+ */
 public final class Estilos {
 
     // Paleta de cores
 
-    // Cores base da interface e chave interna para guardar o estado visual de cada botão.
+    /** Cor dourada principal usada em destaques, títulos e botões primários. */
     public static final String OURO = "#f4d35e";
+
+    /** Variante clara de dourado utilizada no estado de hover de elementos dourados. */
     public static final String OURO_CLARO = "#ffe27a";
+
+    /** Tom roxo muito escuro usado nos fundos principais e no texto sobre dourado. */
     public static final String ROXO_ESCURO = "#1d1633";
+
+    /** Tom roxo base usado em gradientes de fundo e versos de cartas. */
     public static final String ROXO = "#2c2050";
+
+    /** Tom roxo médio usado em botões de ação e versos de cartas. */
     public static final String ROXO_BOTAO = "#4a3b7a";
+
+    /** Cor de texto clara principal para leitura sobre fundos escuros. */
     public static final String TEXTO = "#ece6ff";
+
+    /** Cor de texto usada em etiquetas de apoio e cabeçalhos discretos. */
     public static final String TEXTO_ETIQUETA = "#c9bfe6";
+
+    /** Cor de texto secundária para descrições e metadados. */
     public static final String TEXTO_SECUNDARIO = "#a99fcc";
+
+    /** Cor branca pura para valores em destaque e títulos de carta. */
     public static final String BRANCO = "#ffffff";
 
     private static final String CHAVE_BOTAO = "estilo-botao";
 
+    /**
+     * Construtor privado para impedir a instanciação da classe utilitária.
+     */
     private Estilos() {
         // Classe utilitária: não deve ser instanciada.
     }
 
     // Blocos básicos
 
-    // Cria uma fonte do sistema com tamanho e peso indicados.
+    /**
+     * Cria uma fonte da família do sistema com o tamanho e o peso indicados.
+     *
+     * @param tamanho tamanho da fonte em pontos/píxeis
+     * @param negrito {@code true} para peso {@link FontWeight#BOLD}, {@code false}
+     *                para {@link FontWeight#NORMAL}
+     * @return instância de {@link Font} configurada
+     */
     public static Font fonte(double tamanho, boolean negrito) {
         return Font.font(Font.getDefault().getFamily(), negrito ? FontWeight.BOLD : FontWeight.NORMAL, tamanho);
     }
 
-    // Aplica cor e fonte a qualquer elemento textual (Label, Button, etc.).
+    /**
+     * Aplica cor de texto e fonte a um componente {@link Labeled} (como
+     * {@link Label} ou {@link Button}).
+     *
+     * @param l       componente textual a estilizar
+     * @param cor     código de cor web/hexadecimal aceite por {@link Color#web(String)}
+     * @param tamanho tamanho da fonte
+     * @param negrito {@code true} para texto em negrito, {@code false} caso contrário
+     */
     public static void texto(Labeled l, String cor, double tamanho, boolean negrito) {
         l.setTextFill(Color.web(cor));
         l.setFont(fonte(tamanho, negrito));
     }
 
-    // Cria um fundo sólido com cantos arredondados a partir de uma string de cor.
+    /**
+     * Cria um {@link Background} de cor sólida com cantos arredondados uniformes.
+     *
+     * @param cor  código de cor web/hexadecimal
+     * @param raio raio dos cantos arredondados
+     * @return fundo sólido criado
+     */
     public static Background fundo(String cor, double raio) {
         return fundo(Color.web(cor), raio);
     }
 
-    // Cria um fundo com cor ou gradiente e raio de canto uniforme.
+    /**
+     * Cria um {@link Background} preenchido com qualquer {@link Paint} (cor ou
+     * gradiente) e raio de canto uniforme.
+     *
+     * @param pintura pintura a aplicar no preenchimento
+     * @param raio    raio dos cantos arredondados
+     * @return fundo configurado
+     */
     public static Background fundo(Paint pintura, double raio) {
         return new Background(new BackgroundFill(pintura, new CornerRadii(raio), Insets.EMPTY));
     }
 
-    // Cria um gradiente linear vertical entre duas cores.
+    /**
+     * Cria um gradiente linear vertical entre duas cores.
+     *
+     * @param cima  cor no topo do gradiente
+     * @param baixo cor na base do gradiente
+     * @return gradiente linear vertical {@link LinearGradient}
+     */
     public static LinearGradient gradiente(String cima, String baixo) {
         return new LinearGradient(0, 0, 0, 1, true, CycleMethod.NO_CYCLE,
                 new Stop(0, Color.web(cima)), new Stop(1, Color.web(baixo)));
     }
 
-    // Cria uma borda sólida contínua com cantos arredondados.
+    /**
+     * Cria uma borda sólida contínua com raio de canto uniforme.
+     *
+     * @param cor     cor da borda
+     * @param largura espessura do traço da borda
+     * @param raio    raio dos cantos arredondados
+     * @return instância de {@link Border} configurada
+     */
     public static Border borda(String cor, double largura, double raio) {
         return new Border(new BorderStroke(Color.web(cor), BorderStrokeStyle.SOLID,
                 new CornerRadii(raio), new BorderWidths(largura)));
     }
 
-    // Cria uma sombra gaussiana com deslocamento vertical.
+    /**
+     * Cria um efeito de sombra gaussiana com deslocamento vertical.
+     *
+     * @param cor    cor da sombra
+     * @param raio   raio de desfocagem gaussiana
+     * @param spread fator de espalhamento da sombra
+     * @param dy     deslocamento vertical da sombra
+     * @return efeito {@link DropShadow} configurado
+     */
     public static DropShadow sombra(String cor, double raio, double spread, double dy) {
         return new DropShadow(BlurType.GAUSSIAN, Color.web(cor), raio, spread, 0, dy);
     }
 
-    // Aplica fundo, borda opcional e cantos arredondados a uma região.
+    /**
+     * Aplica fundo sólido, borda opcional e cantos arredondados a uma região
+     * JavaFX.
+     *
+     * @param r        região alvo
+     * @param cor      cor de fundo
+     * @param corBorda cor da borda de espessura {@code 1}, ou {@code null} para sem borda
+     * @param raio     raio dos cantos arredondados
+     */
     public static void caixa(Region r, String cor, String corBorda, double raio) {
         r.setBackground(fundo(cor, raio));
         r.setBorder(corBorda == null ? null : borda(corBorda, 1, raio));
@@ -101,7 +182,10 @@ public final class Estilos {
 
     // Botões (com efeito ao passar o rato)
 
-    // Armazena as variantes de cor e geometria de um botão para hover, desativação e destaque.
+    /**
+     * Guarda as configurações visuais de um botão para os estados normal, hover,
+     * desativado e destacado.
+     */
     private static final class EstiloBotao {
         private String fundo;
         private String fundoHover;
@@ -109,6 +193,15 @@ public final class Estilos {
         private final String corBorda;
         private final double raio;
 
+        /**
+         * Inicializa o conjunto de cores e geometria de um estilo de botão.
+         *
+         * @param fundo      cor de fundo no estado normal
+         * @param fundoHover cor de fundo ao passar o rato (quando ativo)
+         * @param corTexto   cor do texto do botão
+         * @param corBorda   cor da borda (ou {@code null} sem borda)
+         * @param raio       raio dos cantos arredondados
+         */
         private EstiloBotao(String fundo, String fundoHover, String corTexto, String corBorda, double raio) {
             this.fundo = fundo;
             this.fundoHover = fundoHover;
@@ -118,7 +211,16 @@ public final class Estilos {
         }
     }
 
-    // Configura tipografia, espaçamento, cursor e listeners reativos de hover e estado desativado.
+    /**
+     * Configura fonte, preenchimento interno, cursor, borda e ouvintes reativos
+     * para alterações de {@code hover} e {@code disabled} num {@link Button}.
+     *
+     * @param b       botão a configurar
+     * @param e       especificação visual do botão
+     * @param tamanho tamanho da fonte
+     * @param negrito {@code true} para fonte em negrito
+     * @param espaco  margens internas ({@link Insets}) do botão
+     */
     private static void botao(Button b, EstiloBotao e, double tamanho, boolean negrito, Insets espaco) {
         boolean primeiraVez = !b.getProperties().containsKey(CHAVE_BOTAO);
         b.getProperties().put(CHAVE_BOTAO, e);
@@ -134,7 +236,12 @@ public final class Estilos {
         pintarBotao(b);
     }
 
-    // Atualiza fundo, cor do texto e opacidade consoante hover e estado ativo/desativado.
+    /**
+     * Atualiza o fundo, a cor do texto e a opacidade de um botão de acordo com o
+     * seu estado atual de {@code hover} e {@code disabled}.
+     *
+     * @param b botão a repintar
+     */
     private static void pintarBotao(Button b) {
         EstiloBotao e = (EstiloBotao) b.getProperties().get(CHAVE_BOTAO);
         b.setBackground(fundo(b.isHover() && !b.isDisabled() ? e.fundoHover : e.fundo, e.raio));
@@ -142,33 +249,62 @@ public final class Estilos {
         b.setOpacity(b.isDisabled() ? 0.45 : 1);
     }
 
-    // Aplica o estilo de destaque principal em dourado.
+    /**
+     * Aplica o estilo de botão principal em dourado com texto escuro.
+     *
+     * @param b botão a estilizar
+     */
     public static void botaoPrincipal(Button b) {
         botao(b, new EstiloBotao(OURO, OURO_CLARO, ROXO_ESCURO, null, 8), 16, true, new Insets(12, 34, 12, 34));
     }
 
-    // Aplica o estilo secundário semitransparente.
+    /**
+     * Aplica o estilo secundário semitransparente sobre painéis.
+     *
+     * @param b botão a estilizar
+     */
     public static void botaoSecundario(Button b) {
         botao(b, new EstiloBotao("#ffffff1f", "#ffffff38", TEXTO, null, 8), 14, false, new Insets(8, 18, 8, 18));
     }
 
-    // Aplica o estilo escuro com borda para sobrepor cenários animados no menu.
+    /**
+     * Aplica o estilo escuro com borda subtil pensado para sobrepor cenários
+     * animados no menu.
+     *
+     * @param b botão a estilizar
+     */
     public static void botaoMenu(Button b) {
         botao(b, new EstiloBotao("#140c28b3", "#4a3b7ae6", TEXTO, "#ffffff33", 8), 14, false,
                 new Insets(8, 18, 8, 18));
     }
 
-    // Aplica o estilo padrão aos botões de ação durante a partida.
+    /**
+     * Aplica o estilo padrão aos botões de ação durante a partida.
+     *
+     * @param b botão a estilizar
+     */
     public static void botaoAcao(Button b) {
         botao(b, new EstiloBotao(ROXO_BOTAO, "#5c4a96", TEXTO, null, 8), 15, false, new Insets(10, 24, 10, 24));
     }
 
-    // Aplica o estilo circular para botões de fechar.
+    /**
+     * Aplica o estilo arredondado com realce vermelho no hover para botões de
+     * fechar janelas ou sobreposições.
+     *
+     * @param b botão a estilizar
+     */
     public static void botaoFechar(Button b) {
         botao(b, new EstiloBotao("#ffffff1a", "#e53935", TEXTO, null, 20), 16, false, new Insets(4, 11, 4, 11));
     }
 
-    // Alterna um botão de ação entre destaque dourado e estilo roxo normal.
+    /**
+     * Alterna um botão de ação configurado previamente entre o destaque dourado
+     * e o estilo roxo normal.
+     *
+     * @param b        botão de ação a atualizar
+     * @param destacar {@code true} para destacar a dourado e em negrito, {@code false}
+     *                 para voltar ao estilo normal
+     */
     public static void destacar(Button b, boolean destacar) {
         EstiloBotao e = (EstiloBotao) b.getProperties().get(CHAVE_BOTAO);
         if (e == null) {
@@ -189,7 +325,15 @@ public final class Estilos {
 
     // Cartas e mensagens
 
-    // Aplica gradiente e borda conforme o TipoCarta, ou o visual de verso quando tipo é null.
+    /**
+     * Aplica gradiente de fundo e borda a uma região de carta consoante o
+     * {@link TipoCarta}, ou o visual de verso quando {@code tipo} é {@code null}.
+     *
+     * @param r       região visual da carta
+     * @param tipo    tipo da carta, ou {@code null} para o verso da carta
+     * @param raio    raio dos cantos arredondados da carta
+     * @param largura espessura da borda da carta
+     */
     public static void carta(Region r, TipoCarta tipo, double raio, double largura) {
         String cima;
         String baixo;
@@ -241,15 +385,31 @@ public final class Estilos {
         r.setBorder(borda(corBorda, largura, raio));
     }
 
-    // Categorias visuais para mensagens de feedback ao jogador.
+    /**
+     * Categorias visuais usadas para estilizar mensagens de feedback apresentadas
+     * ao jogador.
+     */
     public enum TipoMensagem {
+        /** Mensagem neutra ou informativa padrão. */
         NORMAL,
+
+        /** Mensagem de êxito, ganho ou resolução favorável. */
         SUCESSO,
+
+        /** Mensagem de erro, dano ou resultado adverso. */
         FALHA,
+
+        /** Mensagem de atenção ou aviso. */
         AVISO
     }
 
-    // Estiliza uma etiqueta de mensagem com cor, fundo e alinhamento adequados ao tipo.
+    /**
+     * Estiliza uma etiqueta ({@link Label}) de mensagem com cor, fundo,
+     * preenchimento e alinhamento adequados ao {@link TipoMensagem}.
+     *
+     * @param l    etiqueta a estilizar
+     * @param tipo categoria visual da mensagem
+     */
     public static void mensagem(Label l, TipoMensagem tipo) {
         String cor;
         String fundo;
@@ -280,7 +440,12 @@ public final class Estilos {
 
     // Aplicar os papéis definidos no FXML
 
-    // Percorre recursivamente a árvore de nós e aplica os estilos correspondentes às styleClasses.
+    /**
+     * Percorre recursivamente uma árvore de nós JavaFX e aplica os estilos
+     * correspondentes às classes de estilo ({@code styleClass}) de cada nó.
+     *
+     * @param no nó raiz ou subárvore a estilizar
+     */
     public static void aplicar(Node no) {
         for (String papel : no.getStyleClass()) {
             aplicarPapel(no, papel);
@@ -293,7 +458,13 @@ public final class Estilos {
         }
     }
 
-    // Traduz cada classe de estilo (papel) do FXML para propriedades JavaFX concretas.
+    /**
+     * Aplica ao nó indicado o estilo visual associado a um nome de papel
+     * ({@code styleClass}) definido no FXML.
+     *
+     * @param no    nó gráfico alvo
+     * @param papel nome da classe de estilo/papel a aplicar
+     */
     private static void aplicarPapel(Node no, String papel) {
         switch (papel) {
             // Fundos e painéis

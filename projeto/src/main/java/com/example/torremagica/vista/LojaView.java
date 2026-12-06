@@ -24,7 +24,11 @@ import javafx.scene.text.TextAlignment;
 import static com.example.torremagica.vista.Estilos.OURO;
 import static com.example.torremagica.vista.Estilos.TEXTO_SECUNDARIO;
 
-// Janela modal da loja nos acampamentos para comprar artigos, equipar heróis ou prosseguir.
+/**
+ * Janela modal sobreposta ({@link JanelaSobreposta}) que representa a loja do
+ * acampamento nos andares de descanso da Torre Mágica, permitindo consultar o
+ * estado do jogador, comprar ou equipar artigos e prosseguir com a subida.
+ */
 public class LojaView extends JanelaSobreposta {
 
     // Referência à partida ativa, callbacks externos e feedback visual da última operação.
@@ -34,7 +38,16 @@ public class LojaView extends JanelaSobreposta {
     private String mensagem = "";
     private boolean mensagemErro;
 
-    // Configura o cabeçalho com o andar do acampamento e guarda as ações de retorno.
+    /**
+     * Cria a janela da loja para o andar atual da partida e regista as ações
+     * executadas após uma compra válida e ao continuar a subida.
+     *
+     * @param partida     partida em curso onde as compras são efetuadas
+     * @param aoComprar   callback opcional executado quando uma compra/troca é
+     *                    concluída com sucesso (pode ser {@code null})
+     * @param aoContinuar callback opcional executado ao sair do acampamento para
+     *                    continuar a subida (pode ser {@code null})
+     */
     public LojaView(PartidaJogo partida, Runnable aoComprar, Runnable aoContinuar) {
         super("Acampamento do andar " + partida.getAndarAtual(),
                 "Ponto de renascimento guardado! Gasta os teus pontos antes de continuar.", 860, 600);
@@ -43,13 +56,22 @@ public class LojaView extends JanelaSobreposta {
         this.aoContinuar = aoContinuar;
     }
 
-    // Devolve a ilustração do acampamento para o cabeçalho.
+    /**
+     * Cria o ícone ilustrativo do acampamento apresentado no cabeçalho da janela.
+     *
+     * @return nó gráfico {@link Node} com a ilustração do acampamento
+     */
     @Override
     protected Node criarIcone() {
         return Ilustracoes.acampamento(56);
     }
 
-    // Monta o resumo do jogador, a lista de cartões de artigos e a mensagem de feedback.
+    /**
+     * Constrói o corpo da loja com o resumo da carteira e estado do jogador, os
+     * cartões dos artigos disponíveis e a mensagem de feedback da última ação.
+     *
+     * @return nó gráfico {@link Node} com o conteúdo principal da loja
+     */
     @Override
     protected Node criarConteudo() {
         Jogador j = partida.getJogador();
@@ -78,7 +100,13 @@ public class LojaView extends JanelaSobreposta {
         return caixa;
     }
 
-    // Cria o cartão visual de cada artigo com ilustração, descrição, preço e botão de ação.
+    /**
+     * Cria o cartão visual de um {@link ArtigoLoja} com ilustração, nome,
+     * descrição, preço ajustado e botão de compra/equipamento.
+     *
+     * @param artigo artigo da loja a representar no cartão
+     * @return contentor {@link VBox} estilizado correspondente ao artigo
+     */
     private VBox cartao(ArtigoLoja artigo) {
         Node desenho;
         if (artigo instanceof ArtigoHeroi) {
@@ -137,7 +165,13 @@ public class LojaView extends JanelaSobreposta {
         return cartao;
     }
 
-    // Executa a compra no modelo, atualiza a mensagem de sucesso/erro e refresca a vista.
+    /**
+     * Tenta adquirir ou equipar o {@code artigo} na partida atual, atualizando a
+     * mensagem de sucesso ou erro, notificando {@code aoComprar} quando aplicável
+     * e refrescando o conteúdo da janela.
+     *
+     * @param artigo artigo selecionado para compra ou equipamento
+     */
     private void comprar(ArtigoLoja artigo) {
         // Distingue a primeira compra de um herói da simples troca para um já adquirido.
         boolean jaEra = false;
@@ -163,7 +197,12 @@ public class LojaView extends JanelaSobreposta {
         atualizarConteudo();
     }
 
-    // Cria os botões do rodapé para fechar a loja ou avançar para o próximo andar.
+    /**
+     * Cria o rodapé da loja com os botões para fechar a janela ou prosseguir
+     * para o próximo andar da torre.
+     *
+     * @return nó gráfico {@link Node} correspondente ao rodapé
+     */
     @Override
     protected Node criarRodape() {
         Button ficar = new Button("Fechar a loja");

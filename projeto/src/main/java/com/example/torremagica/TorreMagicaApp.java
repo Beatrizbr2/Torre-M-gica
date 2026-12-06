@@ -9,10 +9,22 @@ import com.example.torremagica.modelo.excecoes.PontuacaoException;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
-// Classe principal da aplicação JavaFX que carrega o ranking e abre o menu inicial.
+/**
+ * Classe principal da aplicação JavaFX {@code A Torre Mágica}, responsável por
+ * carregar as pontuações guardadas, configurar a janela principal
+ * ({@link Stage}), inicializar a navegação, apresentar o menu inicial e
+ * notificar eventuais falhas ao ler os dados persistidos.
+ */
 public class TorreMagicaApp extends Application {
 
-    // Tenta carregar as pontuações guardadas, configura o Stage, abre o menu e notifica falhas de leitura.
+    /**
+     * Inicializa o {@link GestorPontuacao} tentando carregar o histórico de
+     * pontuações, configura o {@link Stage} principal, inicializa o
+     * {@link Navegador}, abre o menu inicial e exibe um aviso caso o
+     * carregamento tenha falhado.
+     *
+     * @param stage janela principal da aplicação JavaFX
+     */
     @Override
     public void start(Stage stage) {
         GestorPontuacao gestorPontuacao = new GestorPontuacao();
@@ -36,7 +48,11 @@ public class TorreMagicaApp extends Application {
         }
     }
 
-    // Ponto de entrada padrão da aplicação JavaFX.
+    /**
+     * Ponto de entrada padrão da aplicação JavaFX.
+     *
+     * @param args argumentos da linha de comandos passados à aplicação
+     */
     public static void main(String[] args) {
         launch(args);
     }

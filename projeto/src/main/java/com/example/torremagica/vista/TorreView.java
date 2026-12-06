@@ -47,11 +47,18 @@ import static com.example.torremagica.vista.Formas.elipse;
 import static com.example.torremagica.vista.Formas.linha;
 import static com.example.torremagica.vista.Formas.retangulo;
 
-// Componente visual animado da torre com zonas dinâmicas, eventos de cartas e movimento do herói.
+/**
+ * Componente visual JavaFX em {@link Pane} com dimensões fixas de
+ * {@value #LARGURA}x{@value #ALTURA} que desenha e anima a torre da partida,
+ * adaptando paletas e cenários por {@link ZonaTorre}, atualizando o estado
+ * das janelas e gerindo os movimentos do herói, revelação de cartas, animações
+ * de resolução e efeitos visuais flutuantes.
+ */
 public final class TorreView extends Pane {
 
-    // Dimensões fixas do painel da torre na vista.
+    /** Largura fixa do painel da torre em píxeis. */
     public static final double LARGURA = 230;
+    /** Altura fixa do painel da torre em píxeis. */
     public static final double ALTURA = 520;
 
     // Coordenadas estruturais da torre, andares, base, chão e muralha.
@@ -113,7 +120,13 @@ public final class TorreView extends Pane {
     private Node evento;
     private Animation eventoParado;
 
-    // Constrói a estrutura da torre, personagens, animações base e posiciona o herói no andar 1.
+    /**
+     * Constrói a estrutura da torre, os cenários por zona, a princesa, o dragão
+     * e o herói inicial, inicia as animações contínuas, posiciona o herói no
+     * andar 1 e agenda o anúncio inicial da zona.
+     *
+     * @param tipoHeroi tipo inicial de herói a ilustrar na torre
+     */
     public TorreView(TipoHeroi tipoHeroi) {
         this.alturaAndar = (Y_BASE - Y_TOPO_ANDARES) / totalAndares;
         this.tamanhoHeroi = Math.min(48, alturaAndar * 1.2);
@@ -195,7 +208,10 @@ public final class TorreView extends Pane {
 
     // Desenho da torre
 
-    // Desenha o céu, estrelas fixas, lua, solo, relva e insere a camada de fundo da zona.
+    /**
+     * Desenha o céu, o campo estrelado fixo, a lua, o solo, a relva e insere
+     * a camada de fundo do cenário da zona.
+     */
     private void desenharPaisagem() {
         getChildren().add(ceu);
         Random r = new Random(7);
@@ -216,7 +232,10 @@ public final class TorreView extends Pane {
         getChildren().addAll(estrelas, lua, chao, erva, camadaFundo);
     }
 
-    // Desenha o alicerce em pedra, a porta arqueada com tábuas e as tochas laterais.
+    /**
+     * Desenha o alicerce em pedra, a porta arqueada com tábuas e argola e as
+     * duas tochas laterais.
+     */
     private void desenharBase() {
         double cx = X_TORRE + LARGURA_TORRE / 2;
         getChildren().add(pintar(pedras, retangulo(X_TORRE - 12, Y_BASE, LARGURA_TORRE + 24, Y_CHAO - Y_BASE, 0,
@@ -243,7 +262,13 @@ public final class TorreView extends Pane {
         tocha(cx + 30, Y_BASE + 10);
     }
 
-    // Cria uma tocha animada com chama a tremeluzir e halo a pulsar.
+    /**
+     * Cria uma tocha animada na posição indicada com chama a tremeluzir e halo
+     * a pulsar.
+     *
+     * @param x coordenada X base do suporte da tocha
+     * @param y coordenada Y base do suporte da tocha
+     */
     private void tocha(double x, double y) {
         getChildren().add(retangulo(x, y, 4, 14, 2, "#5d4037"));
         Node brilho = circulo(x + 2, y - 3, 12, "#ff9f4333");
@@ -265,13 +290,19 @@ public final class TorreView extends Pane {
         pulsar.play();
     }
 
-    // Cria o retângulo do corpo da torre, cujo gradiente horizontal é aplicado por tema.
+    /**
+     * Cria o retângulo principal do corpo da torre, cujo gradiente horizontal é
+     * aplicado em {@link #aplicarTema(ZonaTorre)}.
+     */
     private void desenharCorpo() {
         corpo = new Rectangle(X_TORRE, Y_TOPO_ANDARES, LARGURA_TORRE, Y_BASE - Y_TOPO_ANDARES);
         getChildren().add(corpo);
     }
 
-    // Desenha tijolos desencontrados, varandas, janelas em arco e números dos andares visíveis.
+    /**
+     * Desenha os tijolos desencontrados, varandas/divisórias, janelas em arco
+     * e etiquetas numéricas para cada andar visível da zona.
+     */
     private void desenharAndares() {
         Random r = new Random(3);
         for (int andar = 1; andar <= totalAndares; andar++) {
@@ -320,7 +351,9 @@ public final class TorreView extends Pane {
         }
     }
 
-    // Desenha as mísulas inferiores e o parapeito superior da torre.
+    /**
+     * Desenha as mísulas inferiores e o parapeito superior da torre.
+     */
     private void desenharParapeito() {
         for (double x = X_TORRE - 2; x < X_TORRE + LARGURA_TORRE; x += 19) {
             getChildren().add(pintar(sombras, caminho("M" + x + " " + Y_TOPO_ANDARES + " L" + (x + 12) + " " + Y_TOPO_ANDARES
@@ -331,7 +364,9 @@ public final class TorreView extends Pane {
         getChildren().add(pintar(luzes, retangulo(X_TORRE - 10, Y_MURALHA, LARGURA_TORRE + 20, 2, 0, "#7d72a8")));
     }
 
-    // Desenha os merlões das ameias ao longo do topo da muralha.
+    /**
+     * Desenha os merlões das ameias ao longo do topo da muralha.
+     */
     private void desenharAmeias() {
         double largura = 16;
         int quantidade = 6;
@@ -343,7 +378,11 @@ public final class TorreView extends Pane {
         }
     }
 
-    // Cria o mastro e a flâmula dourada no topo da torre.
+    /**
+     * Cria o mastro e a flâmula dourada para o topo da torre.
+     *
+     * @return grupo JavaFX com a bandeira
+     */
     private Group criarBandeira() {
         double x = X_TORRE + 6;
         return new Group(
@@ -351,13 +390,26 @@ public final class TorreView extends Pane {
                 caminho("M" + (x + 2.5) + " " + (Y_MURALHA - 75) + " l26 8 l-26 8 Z", "#f4d35e"));
     }
 
-    // Regista uma forma geométrica numa coleção temática e devolve-a para encadeamento.
+    /**
+     * Regista uma forma geométrica numa lista temática e devolve-a para
+     * encadeamento na construção visual.
+     *
+     * @param lista lista de destino para a forma
+     * @param forma forma geométrica a registar
+     * @param <T>   tipo concreto da {@link Shape}
+     * @return a própria {@code forma} recebida
+     */
     private static <T extends Shape> T pintar(List<Shape> lista, T forma) {
         lista.add(forma);
         return forma;
     }
 
-    // Aplica as cores do TemaZona às peças da torre e substitui o CenarioZona ativo.
+    /**
+     * Aplica as cores e definições de {@link TemaZona} às peças da torre e
+     * recria o {@link CenarioZona} ativo nas camadas de fundo, parede e frente.
+     *
+     * @param nova zona da torre cujo tema visual será aplicado
+     */
     private void aplicarTema(ZonaTorre nova) {
         TemaZona tema = TemaZona.de(nova);
         ceu.setFill(new LinearGradient(0, 0, 0, 1, true, CycleMethod.NO_CYCLE,
@@ -394,22 +446,41 @@ public final class TorreView extends Pane {
         cenario.iniciar();
     }
 
-    // Calcula a coordenada Y do topo de um andar local (1 = andar inferior da zona).
+    /**
+     * Calcula a coordenada Y do topo de um andar local da zona atual.
+     *
+     * @param andar índice local do andar ({@code 1} = andar inferior da zona)
+     * @return coordenada Y em píxeis
+     */
     private double yAndar(int andar) {
         return Y_BASE - andar * alturaAndar;
     }
 
-    // Calcula o deslocamento vertical relativo necessário para colocar o herói no andar local.
+    /**
+     * Calcula o deslocamento vertical relativo necessário para colocar o herói
+     * no andar local indicado.
+     *
+     * @param andar índice local do andar ({@code 1} = andar inferior da zona)
+     * @return deslocamento vertical em píxeis
+     */
     private double deslocamentoHeroi(int andar) {
         return -(andar - 1) * alturaAndar;
     }
 
-    // Devolve a coordenada X atual do herói incluindo translações ativas.
+    /**
+     * Devolve a coordenada X atual do herói incluindo o seu {@code translateX}.
+     *
+     * @return coordenada X efetiva em píxeis
+     */
     private double heroiX() {
         return heroi.getLayoutX() + heroi.getTranslateX();
     }
 
-    // Devolve a coordenada Y atual do herói incluindo translações ativas.
+    /**
+     * Devolve a coordenada Y atual do herói incluindo o seu {@code translateY}.
+     *
+     * @return coordenada Y efetiva em píxeis
+     */
     private double heroiY() {
         return heroi.getLayoutY() + heroi.getTranslateY();
     }
@@ -418,7 +489,13 @@ public final class TorreView extends Pane {
 
     // Zonas: só se desenham os 10 andares da zona atual
 
-    // Atualiza numeração, tema, título e visibilidade de acampamento, princesa e dragão para a zona.
+    /**
+     * Atualiza a numeração dos andares, o tema visual, o título da zona e a
+     * visibilidade/animação do acampamento, da princesa e do dragão para a
+     * {@link ZonaTorre} indicada.
+     *
+     * @param nova zona da torre a ativar
+     */
     private void aplicarZona(ZonaTorre nova) {
         zona = nova;
         boolean ultima = nova.ordinal() == ZonaTorre.values().length - 1;
@@ -439,12 +516,24 @@ public final class TorreView extends Pane {
         }
     }
 
-    // Mapeia um andar global da torre (1..50) para o índice local da zona visível (1..10).
+    /**
+     * Converte um número de andar global da torre para o índice local da zona
+     * atualmente visível.
+     *
+     * @param andar número global do andar na torre
+     * @return índice local correspondente na zona ativa
+     */
     private int local(int andar) {
         return andar - zona.getPrimeiroAndar() + 1;
     }
 
-    // Posiciona instantaneamente o herói e o destaque num andar da torre, trocando de zona se necessário.
+    /**
+     * Posiciona imediatamente o herói e o retângulo de destaque no andar global
+     * indicado, alterando a zona visual caso necessário e atualizando as
+     * janelas.
+     *
+     * @param andarTorre número global do andar de destino na torre
+     */
     public void posicionar(int andarTorre) {
         if (ZonaTorre.doAndar(andarTorre) != zona) {
             aplicarZona(ZonaTorre.doAndar(andarTorre));
@@ -457,7 +546,14 @@ public final class TorreView extends Pane {
         atualizarJanelas(andar);
     }
 
-    // Move o herói para um andar de destino com transição de zona, subida ou descida conforme o caso.
+    /**
+     * Move o herói para {@code andarTorre} executando transição de zona, subida,
+     * descida ou conclusão imediata quando já se encontra no mesmo andar.
+     *
+     * @param andarTorre número global do andar de destino na torre
+     * @param aoTerminar callback opcional executado ao concluir o movimento
+     *                   (pode ser {@code null})
+     */
     public void irPara(int andarTorre, Runnable aoTerminar) {
         if (ZonaTorre.doAndar(andarTorre) != zona) {
             mudarDeZona(andarTorre, aoTerminar);
@@ -470,7 +566,13 @@ public final class TorreView extends Pane {
         }
     }
 
-    // Escurece a torre com uma cortina, troca de zona e revela o herói no novo andar.
+    /**
+     * Escurece a torre com uma cortina, atualiza a zona e o andar para
+     * {@code andarTorre}, anuncia a nova zona e revela o herói.
+     *
+     * @param andarTorre número global do andar de destino na nova zona
+     * @param aoTerminar callback opcional executado após revelar o herói
+     */
     private void mudarDeZona(int andarTorre, Runnable aoTerminar) {
         boolean sobe = ZonaTorre.doAndar(andarTorre).ordinal() > zona.ordinal();
         TranslateTransition sair = new TranslateTransition(Duration.millis(350), heroi);
@@ -490,7 +592,13 @@ public final class TorreView extends Pane {
         parte1.play();
     }
 
-    // Anima a queda e desaparecimento do herói seguido do renascimento no andar indicado.
+    /**
+     * Anima a queda e desaparecimento do herói, seguida do renascimento em
+     * {@code andarTorre} com efeito de brilho e mensagem.
+     *
+     * @param andarTorre número global do andar onde o herói renasce
+     * @param aoTerminar callback opcional executado após o renascimento
+     */
     public void renascer(int andarTorre, Runnable aoTerminar) {
         RotateTransition tombar = new RotateTransition(Duration.millis(350), heroi);
         tombar.setToAngle(90);
@@ -513,7 +621,12 @@ public final class TorreView extends Pane {
         morrer.play();
     }
 
-    // Substitui os nós gráficos do herói pelo novo tipo escolhido e aplica brilho e salto.
+    /**
+     * Substitui a ilustração do herói pelo {@link TipoHeroi} indicado e aplica
+     * partículas douradas e um pequeno salto.
+     *
+     * @param tipo novo tipo de herói a exibir
+     */
     public void trocarHeroi(TipoHeroi tipo) {
         Group novo = Ilustracoes.heroi(tipo, tamanhoHeroi);
         heroi.getChildren().setAll(new ArrayList<>(novo.getChildren()));
@@ -521,7 +634,13 @@ public final class TorreView extends Pane {
         saltinho(heroi).play();
     }
 
-    // Anima a subida suave do herói e do retângulo de destaque até ao andar local indicado.
+    /**
+     * Anima a subida do herói e do destaque para o andar local indicado e
+     * atualiza o estado das janelas.
+     *
+     * @param andar      índice local do andar de destino
+     * @param aoTerminar callback opcional executado ao concluir a subida
+     */
     private void subirPara(int andar, Runnable aoTerminar) {
         TranslateTransition subir = new TranslateTransition(Duration.millis(550), heroi);
         subir.setToY(deslocamentoHeroi(andar));
@@ -535,7 +654,13 @@ public final class TorreView extends Pane {
         animacao.play();
     }
 
-    // Anima um pequeno recuo, queda com rodopio e levantamento de poeira ao descer de andar.
+    /**
+     * Anima um pequeno recuo, queda com rodopio e partículas de poeira ao
+     * descer para o andar local indicado.
+     *
+     * @param andar      índice local do andar de destino
+     * @param aoTerminar callback opcional executado ao concluir a descida
+     */
     private void descerPara(int andar, Runnable aoTerminar) {
         TranslateTransition empurrao = new TranslateTransition(Duration.millis(150), heroi);
         empurrao.setByY(-8);
@@ -557,7 +682,13 @@ public final class TorreView extends Pane {
         queda.play();
     }
 
-    // Cria a transição vertical do retângulo de destaque do andar atual.
+    /**
+     * Cria a transição vertical do retângulo de destaque para o andar local
+     * indicado.
+     *
+     * @param andar índice local do andar de destino
+     * @return transição configurada para {@code destaque}
+     */
     private TranslateTransition moverDestaque(int andar) {
         TranslateTransition t = new TranslateTransition(Duration.millis(500), destaque);
         t.setToY(yAndar(andar) - destaque.getLayoutY());
@@ -567,7 +698,13 @@ public final class TorreView extends Pane {
 
     // Cartas: aparecer (ao tirar) e resolver (depois do dado)
 
-    // Mostra o elemento visual correspondente à carta tirada no andar atual do herói.
+    /**
+     * Apresenta no andar atual do herói o elemento visual correspondente à
+     * {@link Carta} revelada (ou desencadeia o rugido do dragão e o pedido de
+     * socorro da princesa no encontro final).
+     *
+     * @param carta carta tirada no andar atual
+     */
     public void revelarCarta(Carta carta) {
         limparEvento();
         if (ehDragao(carta)) {
@@ -615,7 +752,15 @@ public final class TorreView extends Pane {
         aparecer.play();
     }
 
-    // Seleciona e executa a animação da carta jogada, exibindo valores flutuantes e movendo o herói.
+    /**
+     * Executa a animação correspondente à resolução de {@code jogada}, exibe
+     * valores flutuantes de pontuação/vida e avança o herói conforme o
+     * {@code estado} da partida.
+     *
+     * @param jogada     resultado da jogada efetuada
+     * @param estado     estado atual da partida após a jogada
+     * @param aoTerminar callback opcional executado quando a sequência termina
+     */
     public void resolverJogada(ResultadoJogada jogada, EstadoPartida estado, Runnable aoTerminar) {
         if (eventoParado != null) {
             eventoParado.stop();
@@ -663,7 +808,15 @@ public final class TorreView extends Pane {
         acao.play();
     }
 
-    // Encaminha o movimento pós-jogada: fim de partida, renascimento, mudança de zona, subir ou descer.
+    /**
+     * Encaminha a movimentação ou transição do herói após a resolução da
+     * jogada (fim de partida, renascimento, mudança de zona, subida, descida
+     * ou tremor no mesmo andar).
+     *
+     * @param jogada     resultado da jogada resolvida
+     * @param estado     estado atual da partida
+     * @param aoTerminar callback opcional executado no fim da etapa
+     */
     private void mover(ResultadoJogada jogada, EstadoPartida estado, Runnable aoTerminar) {
         if (estado.isTerminada()) {
             executar(aoTerminar);
@@ -683,12 +836,22 @@ public final class TorreView extends Pane {
         }
     }
 
-    // Verifica se a carta corresponde ao encontro final com o Dragão Ancião.
+    /**
+     * Verifica se a carta corresponde ao encontro final contra o Dragão
+     * Ancião.
+     *
+     * @param carta carta a avaliar
+     * @return {@code true} se for a carta do Dragão Ancião, {@code false} caso
+     *         contrário
+     */
     private boolean ehDragao(Carta carta) {
         return Baralho.NOME_DRAGAO.equals(carta.getNome());
     }
 
-    // Interrompe animações de repouso do evento e limpa a camada de evento ativo.
+    /**
+     * Interrompe a animação contínua do evento ativo e remove os nós da camada
+     * de evento.
+     */
     private void limparEvento() {
         if (eventoParado != null) {
             eventoParado.stop();
@@ -700,7 +863,15 @@ public final class TorreView extends Pane {
 
     // Animações de cada tipo de carta
 
-    // Anima confronto contra monstro: investida, corte e queda se vencer, ou contra-ataque se perder.
+    /**
+     * Cria a animação de combate contra um monstro, incluindo avanço, golpe e
+     * queda em caso de vitória ou contra-ataque e impacto no herói em caso de
+     * derrota.
+     *
+     * @param sucesso {@code true} se o herói venceu o combate, {@code false} se
+     *                perdeu
+     * @return animação composta do combate
+     */
     private Animation combate(boolean sucesso) {
         Node monstro = evento;
         double distancia = monstro.getLayoutX() - heroiX() - tamanhoHeroi * 0.6;
@@ -741,7 +912,14 @@ public final class TorreView extends Pane {
                 new ParallelTransition(piscar(heroi), tremerAnim(heroi, 5)), new PauseTransition(Duration.millis(150)));
     }
 
-    // Dispara flechas da parede direita; o herói salta por cima se escapar ou treme se for atingido.
+    /**
+     * Dispara três flechas da parede direita e anima o salto de evasão do herói
+     * em caso de sucesso ou o impacto no herói em caso de falha.
+     *
+     * @param sucesso {@code true} se o herói escapou aos dardos, {@code false}
+     *                se foi atingido
+     * @return animação paralela das flechas e reação do herói
+     */
     private Animation flechas(boolean sucesso) {
         ParallelTransition todas = new ParallelTransition();
         double inicioX = X_TORRE + LARGURA_TORRE - 10;
@@ -778,7 +956,14 @@ public final class TorreView extends Pane {
         return todas;
     }
 
-    // Anima salto sobre o chão falso em caso de fuga ou abertura de fenda e queda de pedras se falhar.
+    /**
+     * Anima o salto sobre o chão falso em caso de sucesso ou a abertura de uma
+     * fenda escura com queda de pedras e tremor em caso de falha.
+     *
+     * @param sucesso {@code true} se o herói evitou a armadilha, {@code false}
+     *                se cedeu
+     * @return animação da armadilha de chão falso
+     */
     private Animation chaoFalso(boolean sucesso) {
         if (sucesso) {
             TranslateTransition saltar = new TranslateTransition(Duration.millis(260), heroi);
@@ -807,7 +992,12 @@ public final class TorreView extends Pane {
         return new SequentialTransition(abrir, tremerAnim(heroi, 3));
     }
 
-    // Envia partículas douradas do tesouro até ao herói enquanto a carta se esbate.
+    /**
+     * Envia moedas douradas do tesouro até ao herói enquanto esbate a carta de
+     * tesouro.
+     *
+     * @return animação de recolha do tesouro
+     */
     private Animation moedas() {
         Node tesouro = evento;
         ParallelTransition todas = new ParallelTransition();
@@ -831,7 +1021,12 @@ public final class TorreView extends Pane {
         return todas;
     }
 
-    // Aproxima o frasco da poção, consome-o e faz subir partículas verdes de cura.
+    /**
+     * Aproxima a poção do herói, consome-a e liberta partículas verdes
+     * ascendentes de recuperação de vida.
+     *
+     * @return animação de consumo de poção
+     */
     private Animation beberPocao() {
         Node pocao = evento;
         TranslateTransition ir = new TranslateTransition(Duration.millis(400), pocao);
@@ -862,7 +1057,11 @@ public final class TorreView extends Pane {
         return new SequentialTransition(ir, beber, new PauseTransition(Duration.millis(450)));
     }
 
-    // Anima o salto ofensivo do herói e o golpe contra o Dragão Ancião.
+    /**
+     * Anima o salto ofensivo do herói e o golpe contra o Dragão Ancião.
+     *
+     * @return animação de ataque bem-sucedido ao dragão
+     */
     private Animation golpeNoDragao() {
         TranslateTransition saltar = new TranslateTransition(Duration.millis(220), heroi);
         saltar.setByY(-alturaAndar * 0.9);
@@ -872,7 +1071,12 @@ public final class TorreView extends Pane {
         return new SequentialTransition(new ParallelTransition(saltar, corte), piscar(dragao));
     }
 
-    // Lança uma labareda do Dragão Ancião em direção ao herói quando a jogada falha.
+    /**
+     * Lança uma chama do Dragão Ancião em direção ao herói e anima o impacto
+     * quando o ataque final falha.
+     *
+     * @return animação de labareda do dragão sobre o herói
+     */
     private Animation fogoNoCavaleiro() {
         Group bola = Ilustracoes.fogo(32);
         bola.setRotate(180);
@@ -896,7 +1100,14 @@ public final class TorreView extends Pane {
                 new ParallelTransition(piscar(heroi), tremerAnim(heroi, 5)));
     }
 
-    // Anima a corrida de fuga e um eventual golpe se o herói sofrer dano ao fugir.
+    /**
+     * Anima a corrida de fuga do herói e um eventual golpe do monstro caso
+     * tenha sofrido dano durante a fuga.
+     *
+     * @param apanhado {@code true} se o herói perdeu vida ao fugir, {@code false}
+     *                 caso contrário
+     * @return animação da fuga
+     */
     private Animation fuga(boolean apanhado) {
         Node monstro = evento;
         ScaleTransition virar = new ScaleTransition(Duration.millis(120), heroi);
@@ -923,7 +1134,12 @@ public final class TorreView extends Pane {
         return s;
     }
 
-    // Anima a passagem da fada junto ao herói, libertando brilhos dourados.
+    /**
+     * Anima a passagem da fada junto ao herói, libertando brilhos mágicos e
+     * esbatendo a carta.
+     *
+     * @return animação da bênção da fada
+     */
     private Animation fada() {
         Node fada = evento;
         TranslateTransition ir = new TranslateTransition(Duration.millis(400), fada);
@@ -938,7 +1154,12 @@ public final class TorreView extends Pane {
         return new SequentialTransition(ir, voltar, sumir, new PauseTransition(Duration.millis(300)));
     }
 
-    // Gira o portal mágico enquanto encolhe, roda e restaura a escala do herói.
+    /**
+     * Faz girar o portal mágico enquanto encolhe, roda e restaura a escala do
+     * herói.
+     *
+     * @return animação do portal mágico
+     */
     private Animation portal() {
         Node portal = evento;
         RotateTransition girar = new RotateTransition(Duration.millis(900), portal);
@@ -956,7 +1177,14 @@ public final class TorreView extends Pane {
         return new ParallelTransition(girar, heroiNoPortal);
     }
 
-    // Celebra o acerto na esfinge com estrelas ou anima o ataque em caso de erro.
+    /**
+     * Celebra o acerto na aposta da esfinge com estrelas ou anima o ataque da
+     * esfinge em caso de erro.
+     *
+     * @param sucesso {@code true} se o jogador acertou a aposta, {@code false}
+     *                se falhou
+     * @return animação da carta de enigma da esfinge
+     */
     private Animation esfinge(boolean sucesso) {
         Node esfinge = evento;
         if (sucesso) {
@@ -976,7 +1204,14 @@ public final class TorreView extends Pane {
         return new SequentialTransition(ataque, new ParallelTransition(piscar(heroi), tremerAnim(heroi, 4)));
     }
 
-    // Amplia as chamas da fogueira e anima recuperação de vida ou treino do herói.
+    /**
+     * Amplia as chamas da fogueira e anima a recuperação de vida (descansar)
+     * ou o treino do herói.
+     *
+     * @param descansou {@code true} se o jogador escolheu descansar e recuperar
+     *                  vida, {@code false} se escolheu treinar
+     * @return animação da fogueira
+     */
     private Animation fogueira(boolean descansou) {
         Node fogo = evento;
         ScaleTransition chamas = new ScaleTransition(Duration.millis(250), fogo);
@@ -999,7 +1234,9 @@ public final class TorreView extends Pane {
 
     // Fim da partida na torre
 
-    // Agita o dragão e liberta uma labareda ascendente quando o herói alcança o topo.
+    /**
+     * Agita o dragão e liberta uma labareda ascendente junto ao topo da torre.
+     */
     private void dragaoRuge() {
         RotateTransition abanar = new RotateTransition(Duration.millis(80), dragao);
         abanar.setFromAngle(-6);
@@ -1024,7 +1261,12 @@ public final class TorreView extends Pane {
 
     // Pequenos efeitos
 
-    // Exibe um texto ascendente com pontos ganhos, variação de vida e aviso de escudo mágico.
+    /**
+     * Exibe um texto flutuante junto ao herói com os pontos ganhos, a
+     * variação de vida e um aviso caso o herói tenha ativado escudo mágico.
+     *
+     * @param jogada resultado da jogada cujos valores e efeitos são apresentados
+     */
     private void textoFlutuante(ResultadoJogada jogada) {
         if (jogada.isProtegidoPeloHeroi()) {
             textoGrande("Escudo mágico!", "#7df9ff", 0);
@@ -1066,7 +1308,14 @@ public final class TorreView extends Pane {
         p.play();
     }
 
-    // Apresenta uma mensagem destacada que cresce, sobe e se esbate sobre a torre.
+    /**
+     * Apresenta uma mensagem destacada que cresce, sobe e se esbate sobre a
+     * torre.
+     *
+     * @param frase        texto a apresentar
+     * @param cor          cor do preenchimento em formato hexadecimal/CSS
+     * @param deslocamento deslocamento vertical adicional acima da posição do herói
+     */
     private void textoGrande(String frase, String cor, double deslocamento) {
         Text texto = new Text(frase);
         texto.setFont(Font.font(Font.getDefault().getFamily(), FontWeight.BOLD, 18));
@@ -1091,7 +1340,12 @@ public final class TorreView extends Pane {
         p.play();
     }
 
-    // Gera pequenas partículas coloridas que sobem em torno do herói.
+    /**
+     * Gera partículas circulares coloridas que sobem em torno do herói.
+     *
+     * @param cor        cor das partículas em formato hexadecimal/CSS
+     * @param quantidade número de partículas a criar
+     */
     private void brilhos(String cor, int quantidade) {
         for (int i = 0; i < quantidade; i++) {
             Node brilho = circulo(heroiX() + random.nextDouble() * tamanhoHeroi,
@@ -1109,7 +1363,11 @@ public final class TorreView extends Pane {
         }
     }
 
-    // Mostra temporariamente um balão de fala junto à princesa.
+    /**
+     * Mostra temporariamente um balão de fala junto à princesa no topo da torre.
+     *
+     * @param frase mensagem exibida dentro do balão
+     */
     private void balao(String frase) {
         Text texto = new Text(frase);
         texto.setFont(Font.font(Font.getDefault().getFamily(), FontWeight.BOLD, 11));
@@ -1133,7 +1391,14 @@ public final class TorreView extends Pane {
         s.play();
     }
 
-    // Lança um pequeno coração animado com atraso configurável.
+    /**
+     * Lança um pequeno coração animado a partir da posição indicada após um
+     * atraso configurável.
+     *
+     * @param x       coordenada X inicial do coração
+     * @param y       coordenada Y inicial do coração
+     * @param atraso  atraso inicial em milissegundos antes de iniciar a animação
+     */
     private void coracao(double x, double y, double atraso) {
         Group c = Ilustracoes.coracao(12);
         c.setLayoutX(x);
@@ -1154,7 +1419,12 @@ public final class TorreView extends Pane {
         p.play();
     }
 
-    // Cria os indicadores visuais de fendas na parede para armadilhas de dardos.
+    /**
+     * Cria os indicadores visuais de fendas na parede direita para armadilhas
+     * de dardos.
+     *
+     * @return grupo JavaFX com as fendas
+     */
     private Group fendasNaParede() {
         Group fendas = new Group();
         double x = X_TORRE + LARGURA_TORRE - 7;
@@ -1165,7 +1435,12 @@ public final class TorreView extends Pane {
         return fendas;
     }
 
-    // Cria uma linha quebrada junto aos pés do herói para representar chão falso.
+    /**
+     * Cria uma linha quebrada junto aos pés do herói para representar uma
+     * armadilha de chão falso.
+     *
+     * @return nó gráfico da fenda no chão
+     */
     private Node rachasNoChao() {
         double y = heroiY() + tamanhoHeroi * 0.94 - 1;
         double x = heroiX() + 2;
@@ -1174,7 +1449,14 @@ public final class TorreView extends Pane {
                 + l * 0.2 + " 3 l" + l * 0.25 + " -2", "#0a0614", 2);
     }
 
-    // Cria uma animação breve de golpe de espada que desaparece após executar.
+    /**
+     * Cria uma animação breve de golpe de espada na posição indicada, removendo
+     * o traço ao terminar.
+     *
+     * @param x coordenada X do golpe
+     * @param y coordenada Y do golpe
+     * @return animação do traço de corte
+     */
     private Animation corte(double x, double y) {
         Node corte = linha("M0 16 Q14 -4 30 8", "#ffffff", 3);
         corte.setLayoutX(x);
@@ -1190,7 +1472,13 @@ public final class TorreView extends Pane {
         return f;
     }
 
-    // Espalha oito pontos luminosos radialmente a partir da posição indicada.
+    /**
+     * Espalha oito pontos luminosos radialmente a partir de {@code (x, y)}.
+     *
+     * @param x   coordenada X central da explosão de estrelas
+     * @param y   coordenada Y central da explosão de estrelas
+     * @param cor cor dos pontos em formato hexadecimal/CSS
+     */
     private void estrelas(double x, double y, String cor) {
         for (int i = 0; i < 8; i++) {
             double angulo = 2 * Math.PI * i / 8;
@@ -1207,7 +1495,13 @@ public final class TorreView extends Pane {
         }
     }
 
-    // Cria partículas cinzentas leves que se dispersam quando o herói cai num andar.
+    /**
+     * Cria partículas cinzentas que se dispersam ao redor de {@code (x, y)}
+     * quando o herói desce de andar.
+     *
+     * @param x coordenada X de origem da poeira
+     * @param y coordenada Y de origem da poeira
+     */
     private void poeira(double x, double y) {
         for (int i = 0; i < 5; i++) {
             Node p = circulo(x + random.nextDouble() * 20 - 10, y, 3 + random.nextDouble() * 3, "#bdb6cf");
@@ -1224,7 +1518,12 @@ public final class TorreView extends Pane {
         }
     }
 
-    // Atualiza a cor das janelas conforme estejam superadas, no andar atual ou por alcançar.
+    /**
+     * Atualiza a cor de preenchimento das janelas da zona conforme estejam já
+     * concluídas, no andar atual ou ainda por alcançar.
+     *
+     * @param andarAtual índice local do andar atual ({@code 1}..{@code 10})
+     */
     private void atualizarJanelas(int andarAtual) {
         for (int andar = 1; andar <= totalAndares; andar++) {
             String cor = COR_JANELA_APAGADA;
@@ -1237,7 +1536,13 @@ public final class TorreView extends Pane {
         }
     }
 
-    // Cria transição repetida de opacidade para sinalizar impacto ou vitória.
+    /**
+     * Cria uma transição repetida de opacidade para sinalizar impacto ou
+     * vitória num nó.
+     *
+     * @param no nó gráfico a piscar
+     * @return transição de opacidade configurada
+     */
     private static FadeTransition piscar(Node no) {
         FadeTransition f = new FadeTransition(Duration.millis(80), no);
         f.setFromValue(1);
@@ -1247,7 +1552,13 @@ public final class TorreView extends Pane {
         return f;
     }
 
-    // Cria uma pequena pulsação de escala para destacar deslocamentos ou trocas.
+    /**
+     * Cria uma pulsação breve de escala para destacar deslocamentos ou
+     * alterações no nó.
+     *
+     * @param no nó gráfico a animar
+     * @return transição de escala configurada
+     */
     private static ScaleTransition saltinho(Node no) {
         ScaleTransition s = new ScaleTransition(Duration.millis(180), no);
         s.setFromX(1);
@@ -1259,7 +1570,13 @@ public final class TorreView extends Pane {
         return s;
     }
 
-    // Cria uma animação horizontal rápida de vibração/tremor para um nó.
+    /**
+     * Cria uma animação horizontal rápida de vibração/tremor para um nó.
+     *
+     * @param no           nó gráfico a tremer
+     * @param intensidade amplitude horizontal do tremor em píxeis
+     * @return transição de translação configurada
+     */
     private static TranslateTransition tremerAnim(Node no, double intensidade) {
         TranslateTransition t = new TranslateTransition(Duration.millis(50), no);
         t.setByX(intensidade);
@@ -1268,12 +1585,21 @@ public final class TorreView extends Pane {
         return t;
     }
 
-    // Dispara imediatamente a animação de tremor num nó.
+    /**
+     * Executa imediatamente a animação de tremor no nó indicado.
+     *
+     * @param no           nó gráfico a tremer
+     * @param intensidade amplitude horizontal do tremor em píxeis
+     */
     private static void tremer(Node no, double intensidade) {
         tremerAnim(no, intensidade).play();
     }
 
-    // Executa um callback caso não seja nulo.
+    /**
+     * Executa {@code acao} caso não seja {@code null}.
+     *
+     * @param acao callback a executar
+     */
     private static void executar(Runnable acao) {
         if (acao != null) {
             acao.run();

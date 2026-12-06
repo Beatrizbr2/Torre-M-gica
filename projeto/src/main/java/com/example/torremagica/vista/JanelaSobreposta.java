@@ -21,7 +21,13 @@ import javafx.util.Duration;
 import static com.example.torremagica.vista.Estilos.OURO;
 import static com.example.torremagica.vista.Estilos.TEXTO_SECUNDARIO;
 
-// Classe base abstrata para modais sobrepostos no ecrã com cabeçalho, conteúdo, rodapé e ESC.
+/**
+ * Classe base abstrata para janelas modais sobrepostas num {@link StackPane}
+ * JavaFX, fornecendo fundo escurecido, painel central estilizado, cabeçalho
+ * com ícone e botão de fechar, corpo configurável pelas subclasses, rodapé com
+ * ação de voltar, animações de entrada/saída e fecho através de clique fora do
+ * painel ou da tecla {@link KeyCode#ESCAPE}.
+ */
 public abstract class JanelaSobreposta extends StackPane {
 
     // Configurações dimensionais e textuais da janela modal.
@@ -33,7 +39,14 @@ public abstract class JanelaSobreposta extends StackPane {
     private StackPane raiz;
     private VBox painel;
 
-    // Guarda metadados e limites de tamanho da janela sobreposta.
+    /**
+     * Inicializa os metadados e dimensões máximas da janela sobreposta.
+     *
+     * @param titulo    título principal apresentado no cabeçalho
+     * @param subtitulo texto descritivo ou de contexto sob o título
+     * @param largura   largura máxima do painel modal em píxeis
+     * @param altura    altura máxima do painel modal em píxeis
+     */
     protected JanelaSobreposta(String titulo, String subtitulo, double largura, double altura) {
         this.titulo = titulo;
         this.subtitulo = subtitulo;
@@ -41,13 +54,27 @@ public abstract class JanelaSobreposta extends StackPane {
         this.altura = altura;
     }
 
-    // Constrói o corpo central específico de cada subclasse.
+    /**
+     * Constrói o corpo central específico de cada subclasse modal.
+     *
+     * @return nó gráfico {@link Node} que compõe a área central da janela
+     */
     protected abstract Node criarConteudo();
 
-    // Constrói o ícone ilustrativo exibido no cabeçalho.
+    /**
+     * Constrói o ícone ilustrativo exibido no lado esquerdo do cabeçalho.
+     *
+     * @return nó gráfico {@link Node} do ícone da janela
+     */
     protected abstract Node criarIcone();
 
-    // Monta o painel, regista fecho por clique fora/ESC, insere na raiz e anima a entrada.
+    /**
+     * Monta o painel sobreposto, regista os eventos de fecho por clique fora ou
+     * {@link KeyCode#ESCAPE}, adiciona a janela a {@code raizEcra}, solicita o
+     * foco e executa a animação de entrada.
+     *
+     * @param raizEcra contentor {@link StackPane} onde a janela será apresentada
+     */
     public void mostrarEm(StackPane raizEcra) {
         this.raiz = raizEcra;
         setBackground(Estilos.fundo("#080514b8", 0));
@@ -85,7 +112,10 @@ public abstract class JanelaSobreposta extends StackPane {
         new ParallelTransition(aparecer, crescer).play();
     }
 
-    // Esbate a janela e remove-a do contentor raiz no fim da transição.
+    /**
+     * Esbate a janela e remove-a do contentor raiz quando a transição de saída
+     * termina.
+     */
     protected void fechar() {
         FadeTransition sair = new FadeTransition(Duration.millis(180), this);
         sair.setToValue(0);
@@ -93,7 +123,12 @@ public abstract class JanelaSobreposta extends StackPane {
         sair.play();
     }
 
-    // Monta a barra superior com ícone, título, subtítulo e botão de fechar.
+    /**
+     * Monta a barra superior da janela com ícone, título, subtítulo e botão de
+     * fecho.
+     *
+     * @return nó gráfico {@link Node} correspondente ao cabeçalho
+     */
     private Node criarCabecalho() {
         Label lblTitulo = new Label(titulo);
         Estilos.texto(lblTitulo, OURO, 26, true);
@@ -111,14 +146,22 @@ public abstract class JanelaSobreposta extends StackPane {
         return cabecalho;
     }
 
-    // Substitui apenas o miolo do painel quando os dados internos mudam.
+    /**
+     * Reconstrói e substitui apenas o conteúdo central do painel quando o estado
+     * interno da janela é atualizado.
+     */
     protected void atualizarConteudo() {
         if (painel != null) {
             painel.getChildren().set(1, criarConteudo());
         }
     }
 
-    // Cria o rodapé padrão com o botão principal "Voltar".
+    /**
+     * Cria o rodapé padrão da janela com o botão principal {@code "Voltar"} que
+     * fecha a sobreposição.
+     *
+     * @return nó gráfico {@link Node} correspondente ao rodapé
+     */
     protected Node criarRodape() {
         Button voltar = new Button("Voltar");
         Estilos.botaoPrincipal(voltar);
@@ -128,7 +171,15 @@ public abstract class JanelaSobreposta extends StackPane {
         return rodape;
     }
 
-    // Cria uma Label já estilizada para reutilização nas subclasses.
+    /**
+     * Cria uma {@link Label} já estilizada para reutilização nas subclasses.
+     *
+     * @param texto   texto a apresentar na etiqueta
+     * @param cor     código de cor web/hexadecimal do texto
+     * @param tamanho tamanho da fonte
+     * @param negrito {@code true} para fonte em negrito, {@code false} caso contrário
+     * @return instância configurada de {@link Label}
+     */
     protected static Label texto(String texto, String cor, double tamanho, boolean negrito) {
         Label l = new Label(texto);
         Estilos.texto(l, cor, tamanho, negrito);

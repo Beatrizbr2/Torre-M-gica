@@ -1,4 +1,8 @@
-// Declaração do módulo Java Platform Module System (JPMS) da aplicação "A Torre Mágica".
+/**
+ * Declaração do módulo Java Platform Module System (JPMS) da aplicação
+ * {@code A Torre Mágica}, definindo as dependências JavaFX e os pacotes
+ * exportados ou abertos a reflexão.
+ */
 module com.example.torremagica {
     // Dependências de módulos JavaFX para controlos de UI e carregamento FXML.
     requires javafx.controls;

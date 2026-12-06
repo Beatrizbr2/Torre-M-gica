@@ -19,22 +19,47 @@ import static com.example.torremagica.vista.Formas.elipse;
 import static com.example.torremagica.vista.Formas.linha;
 import static com.example.torremagica.vista.Formas.retangulo;
 
-// Gera ilustrações vetoriais em grelha de 120x120 e escala-as para o tamanho pedido.
+/**
+ * Classe utilitária final que gera ilustrações vetoriais em grelha base de
+ * {@value #GRELHA}x{@value #GRELHA} para cartas, heróis, personagens,
+ * cenários de acampamento e ícones da Torre Mágica, escalando-os
+ * proporcionalmente para as dimensões pretendidas dentro de um contentor
+ * exterior animável.
+ */
 public final class Ilustracoes {
 
-    // Dimensão base da grelha de desenho antes da transformação de escala.
+    /** Dimensão base (largura e altura em unidades da grelha) antes da escala. */
     public static final double GRELHA = 120;
 
+    /**
+     * Construtor privado para impedir a instanciação da classe utilitária.
+     */
     private Ilustracoes() {
         // Classe utilitária: não deve ser instanciada.
     }
 
-    // Cria a ilustração correspondente a uma carta.
+    /**
+     * Cria a ilustração correspondente à {@link Carta} indicada, escalada para o
+     * {@code tamanho} pedido.
+     *
+     * @param carta   carta a ilustrar
+     * @param tamanho dimensão alvo (em píxeis) após aplicação da escala
+     * @return grupo JavaFX contendo a ilustração escalada
+     */
     public static Group paraCarta(Carta carta, double tamanho) {
         return porNome(carta.getNome(), carta.getTipo(), tamanho);
     }
 
-    // Seleciona o desenho pelo nome da carta, recorrendo ao tipo como alternativa.
+    /**
+     * Seleciona o desenho vetorial pelo {@code nome} da carta, recorrendo ao
+     * {@link TipoCarta} como alternativa quando não existe ilustração específica
+     * para esse nome.
+     *
+     * @param nome    nome da carta ou entidade a desenhar
+     * @param tipo    tipo da carta usado como fallback
+     * @param tamanho dimensão alvo (em píxeis) após aplicação da escala
+     * @return grupo JavaFX contendo a ilustração escalada
+     */
     public static Group porNome(String nome, TipoCarta tipo, double tamanho) {
         List<Node> f = new ArrayList<>();
         switch (nome) {
@@ -60,7 +85,14 @@ public final class Ilustracoes {
         return montar(f, tamanho);
     }
 
-    // Cria a ilustração específica de cada tipo de herói.
+    /**
+     * Cria a ilustração específica de cada {@link TipoHeroi}, escalada para o
+     * {@code tamanho} pretendido.
+     *
+     * @param tipo    tipo de herói a ilustrar
+     * @param tamanho dimensão alvo (em píxeis) após aplicação da escala
+     * @return grupo JavaFX contendo a ilustração do herói
+     */
     public static Group heroi(TipoHeroi tipo, double tamanho) {
         List<Node> f = new ArrayList<>();
         switch (tipo) {
@@ -72,28 +104,52 @@ public final class Ilustracoes {
         return montar(f, tamanho);
     }
 
-    // Cria um desenho genérico representativo de um TipoCarta.
+    /**
+     * Cria uma ilustração genérica representativa do {@link TipoCarta} indicado.
+     *
+     * @param tipo    tipo de carta a ilustrar
+     * @param tamanho dimensão alvo (em píxeis) após aplicação da escala
+     * @return grupo JavaFX contendo a ilustração genérica do tipo
+     */
     public static Group porTipo(TipoCarta tipo, double tamanho) {
         List<Node> f = new ArrayList<>();
         desenhoPorTipo(tipo, f);
         return montar(f, tamanho);
     }
 
-    // Cria a ilustração padrão do herói (Cavaleiro).
+    /**
+     * Cria a ilustração padrão do herói (Cavaleiro), escalada para o
+     * {@code tamanho} indicado.
+     *
+     * @param tamanho dimensão alvo (em píxeis) após aplicação da escala
+     * @return grupo JavaFX contendo a ilustração do cavaleiro
+     */
     public static Group heroi(double tamanho) {
         List<Node> f = new ArrayList<>();
         heroi(f);
         return montar(f, tamanho);
     }
 
-    // Cria a ilustração da princesa no topo da torre.
+    /**
+     * Cria a ilustração da princesa no topo da torre, escalada para o
+     * {@code tamanho} indicado.
+     *
+     * @param tamanho dimensão alvo (em píxeis) após aplicação da escala
+     * @return grupo JavaFX contendo a ilustração da princesa
+     */
     public static Group princesa(double tamanho) {
         List<Node> f = new ArrayList<>();
         princesa(f);
         return montar(f, tamanho);
     }
 
-    // Cria um coração decorativo com brilho.
+    /**
+     * Cria um coração decorativo com brilho, escalado para o {@code tamanho}
+     * indicado.
+     *
+     * @param tamanho dimensão alvo (em píxeis) após aplicação da escala
+     * @return grupo JavaFX contendo a ilustração do coração
+     */
     public static Group coracao(double tamanho) {
         List<Node> f = new ArrayList<>();
         f.add(caminho("M60 104 C30 82 10 64 10 42 C10 24 24 14 38 14 C48 14 56 20 60 28 "
@@ -102,7 +158,13 @@ public final class Ilustracoes {
         return montar(f, tamanho);
     }
 
-    // Cria uma flecha apontada para a direita.
+    /**
+     * Cria uma flecha apontada para a direita, escalada para o {@code tamanho}
+     * indicado.
+     *
+     * @param tamanho dimensão alvo (em píxeis) após aplicação da escala
+     * @return grupo JavaFX contendo a ilustração da flecha
+     */
     public static Group flecha(double tamanho) {
         List<Node> f = new ArrayList<>();
         f.add(linha("M10 60 L96 60", "#d7ccc8", 6));
@@ -111,21 +173,40 @@ public final class Ilustracoes {
         return montar(f, tamanho);
     }
 
-    // Cria a ilustração do dragão.
+    /**
+     * Cria a ilustração do dragão, escalada para o {@code tamanho} indicado.
+     *
+     * @param tamanho dimensão alvo (em píxeis) após aplicação da escala
+     * @return grupo JavaFX contendo a ilustração do dragão
+     */
     public static Group dragao(double tamanho) {
         List<Node> f = new ArrayList<>();
         dragao(f);
         return montar(f, tamanho);
     }
 
-    // Cria a ilustração de chama/labareda.
+    /**
+     * Cria a ilustração de chama/labareda, escalada para o {@code tamanho}
+     * indicado.
+     *
+     * @param tamanho dimensão alvo (em píxeis) após aplicação da escala
+     * @return grupo JavaFX contendo a ilustração da chama
+     */
     public static Group fogo(double tamanho) {
         List<Node> f = new ArrayList<>();
         fogo(f);
         return montar(f, tamanho);
     }
 
-    // Agrupa as formas, aplica a escala proporcional e devolve num contentor exterior animável.
+    /**
+     * Agrupa as formas vetoriais, aplica a escala proporcional para o
+     * {@code tamanho} pretendido e devolve-as num contentor exterior sem escala
+     * para facilitar animações independentes.
+     *
+     * @param formas  lista de nós gráficos que compõem o desenho na grelha base
+     * @param tamanho dimensão final desejada em píxeis
+     * @return grupo exterior que envolve o desenho escalado
+     */
     private static Group montar(List<Node> formas, double tamanho) {
         Group desenho = new Group(formas);
         double escala = tamanho / GRELHA;
@@ -133,7 +214,13 @@ public final class Ilustracoes {
         return new Group(desenho);
     }
 
-    // Mapeia um TipoCarta para um desenho base quando não há correspondência por nome.
+    /**
+     * Preenche a lista de formas com um desenho base associado ao
+     * {@link TipoCarta} indicado.
+     *
+     * @param tipo tipo da carta a representar
+     * @param f    lista de nós onde as formas serão adicionadas
+     */
     private static void desenhoPorTipo(TipoCarta tipo, List<Node> f) {
         switch (tipo) {
             case MONSTRO -> goblin(f);
@@ -148,7 +235,11 @@ public final class Ilustracoes {
 
     // Monstros
 
-    // Desenha o Goblin da Torre.
+    /**
+     * Adiciona as formas vetoriais do Goblin da Torre à lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void goblin(List<Node> f) {
         f.add(caminho("M34 52 L2 30 L36 68 Z", "#4e8f2e"));
         f.add(caminho("M86 52 L118 30 L84 68 Z", "#4e8f2e"));
@@ -163,7 +254,11 @@ public final class Ilustracoes {
         f.add(caminho("M48 75 L52 81 L55 76 Z M65 76 L68 81 L72 75 Z", "#ffffff"));
     }
 
-    // Desenha o Esqueleto.
+    /**
+     * Adiciona as formas vetoriais do Esqueleto à lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void esqueleto(List<Node> f) {
         f.add(caminho("M60 16 C30 16 20 42 25 62 C27 72 35 77 40 79 L40 96 L80 96 L80 79 "
                 + "C85 77 93 72 95 62 C100 42 90 16 60 16 Z", "#ece6d6"));
@@ -176,7 +271,11 @@ public final class Ilustracoes {
         f.add(linha("M60 18 L55 30 L62 36", "#9a9384", 2));
     }
 
-    // Desenha o Orc Guardião.
+    /**
+     * Adiciona as formas vetoriais do Orc Guardião à lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void orc(List<Node> f) {
         f.add(caminho("M48 32 L52 12 L58 30 L62 8 L66 30 L72 14 L74 32 Z", "#1a1a1a"));
         f.add(caminho("M30 54 L12 46 L30 70 Z", "#355c2c"));
@@ -190,7 +289,12 @@ public final class Ilustracoes {
         f.add(caminho("M43 84 L47 66 L52 84 Z M68 84 L73 66 L77 84 Z", "#f5f0dc"));
     }
 
-    // Desenha o Feiticeiro Sombrio com cajado mágico.
+    /**
+     * Adiciona as formas vetoriais do Feiticeiro Sombrio com cajado mágico à
+     * lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void feiticeiro(List<Node> f) {
         f.add(caminho("M60 8 C78 30 92 62 98 104 L22 104 C28 62 42 30 60 8 Z", "#4b2a7a"));
         f.add(caminho("M60 8 C70 30 76 60 78 104 L60 104 Z", "#3a1f60"));
@@ -204,7 +308,12 @@ public final class Ilustracoes {
         f.add(circulo(100.5, 22, 3.5, "#f0d9ff"));
     }
 
-    // Desenha o Dragão Ancião com asas, cauda e chamas/olhos.
+    /**
+     * Adiciona as formas vetoriais do Dragão Ancião (asas, cauda, corpo e
+     * cabeça) à lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void dragao(List<Node> f) {
         f.add(caminho("M50 60 L6 18 L15 44 L2 50 L17 63 L8 76 L46 74 Z", "#8e1b1b"));
         f.add(caminho("M70 60 L114 18 L105 44 L118 50 L103 63 L112 76 L74 74 Z", "#8e1b1b"));
@@ -228,7 +337,12 @@ public final class Ilustracoes {
         f.add(circulo(64, 58, 1.8, "#5e1010"));
     }
 
-    // Desenha uma chama em camadas de laranja, amarelo e branco.
+    /**
+     * Adiciona as formas vetoriais de uma chama em camadas de laranja, amarelo e
+     * branco à lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void fogo(List<Node> f) {
         f.add(caminho("M60 4 C80 30 100 50 92 80 C86 104 70 116 60 116 C50 116 34 104 28 80 "
                 + "C20 50 40 30 60 4 Z", "#ff6d00"));
@@ -240,7 +354,12 @@ public final class Ilustracoes {
 
     // Herói
 
-    // Desenha o herói com armadura, escudo, espada e elmo.
+    /**
+     * Adiciona as formas vetoriais do herói Cavaleiro (armadura, escudo, espada
+     * e elmo) à lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void heroi(List<Node> f) {
         f.add(caminho("M42 52 L28 110 L92 110 L78 52 Z", "#c0392b"));
         f.add(retangulo(46, 96, 11, 16, 4, "#78909c"));
@@ -259,7 +378,11 @@ public final class Ilustracoes {
 
     // Outras personagens
 
-    // Desenha o Aprendiz com túnica, gorro e espada de madeira.
+    /**
+     * Adiciona as formas vetoriais do Aprendiz à lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void aprendiz(List<Node> f) {
         f.add(retangulo(47, 94, 11, 18, 4, "#4e342e"));
         f.add(retangulo(62, 94, 11, 18, 4, "#4e342e"));
@@ -280,7 +403,13 @@ public final class Ilustracoes {
         f.add(circulo(69, 45, 2.5, "#ffab91"));
     }
 
-    // Cria a ilustração de um acampamento com tenda e fogueira.
+    /**
+     * Cria a ilustração de um acampamento com tenda e fogueira, escalada para o
+     * {@code tamanho} indicado.
+     *
+     * @param tamanho dimensão alvo (em píxeis) após aplicação da escala
+     * @return grupo JavaFX contendo a ilustração do acampamento
+     */
     public static Group acampamento(double tamanho) {
         List<Node> f = new ArrayList<>();
         f.add(caminho("M14 98 L48 30 L82 98 Z", "#c62828"));
@@ -295,7 +424,12 @@ public final class Ilustracoes {
         return montar(f, tamanho);
     }
 
-    // Desenha a Arqueira com aljava, arco e flecha.
+    /**
+     * Adiciona as formas vetoriais da Arqueira (aljava, arco e flecha) à lista
+     * indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void arqueira(List<Node> f) {
         f.add(caminho("M42 52 L30 110 L90 110 L78 52 Z", "#2e7d32"));
         f.add(retangulo(70, 30, 10, 34, 4, "#8d6e63"));
@@ -315,7 +449,12 @@ public final class Ilustracoes {
         f.add(linha("M26 38 L26 108", "#eeeeee", 1));
     }
 
-    // Desenha o Mago com chapéu pontiagudo, barba e cajado cristalino.
+    /**
+     * Adiciona as formas vetoriais do Mago (chapéu pontiagudo, barba e cajado
+     * cristalino) à lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void mago(List<Node> f) {
         f.add(caminho("M60 44 L28 112 L92 112 Z", "#3949ab"));
         f.add(caminho("M60 58 L50 112 L70 112 Z", "#5c6bc0"));
@@ -336,7 +475,11 @@ public final class Ilustracoes {
 
     // Cartas novas
 
-    // Desenha o Troll da Ponte com clava.
+    /**
+     * Adiciona as formas vetoriais do Troll da Ponte com clava à lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void troll(List<Node> f) {
         f.add(caminho("M92 32 L104 26 L114 76 L102 80 Z", "#795548"));
         f.add(circulo(103, 30, 9, "#6d4c41"));
@@ -358,7 +501,12 @@ public final class Ilustracoes {
         f.add(retangulo(66, 108, 14, 8, 4, "#55663f"));
     }
 
-    // Desenha a Fada Madrinha com asas, varinha e estrela.
+    /**
+     * Adiciona as formas vetoriais da Fada Madrinha (asas, varinha e estrela) à
+     * lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void fada(List<Node> f) {
         f.add(elipse(40, 48, 20, 28, "#b3e5fccc"));
         f.add(elipse(80, 48, 20, 28, "#b3e5fccc"));
@@ -380,7 +528,12 @@ public final class Ilustracoes {
         f.add(circulo(24, 76, 1.8, "#fff59d"));
     }
 
-    // Desenha o Portal Mágico em anéis concêntricos roxos e espiral.
+    /**
+     * Adiciona as formas vetoriais do Portal Mágico (anéis concêntricos e
+     * espiral) à lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void portal(List<Node> f) {
         f.add(circulo(60, 60, 46, "#4527a0"));
         f.add(circulo(60, 60, 38, "#7c4dff"));
@@ -394,7 +547,11 @@ public final class Ilustracoes {
         f.add(circulo(98, 20, 1.8, "#e1bee7"));
     }
 
-    // Desenha a Esfinge com cocar e ponto de interrogação.
+    /**
+     * Adiciona as formas vetoriais da Esfinge à lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void esfinge(List<Node> f) {
         f.add(elipse(72, 94, 36, 16, "#d4a35a"));
         f.add(linha("M104 90 C116 86 118 72 110 68", "#c49048", 4));
@@ -412,7 +569,12 @@ public final class Ilustracoes {
         f.add(circulo(97, 37, 2.4, "#f4d35e"));
     }
 
-    // Desenha a Fogueira com chamas, troncos cruzados e pedras.
+    /**
+     * Adiciona as formas vetoriais da Fogueira (chamas, troncos e pedras) à
+     * lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void fogueira(List<Node> f) {
         f.add(caminho("M60 18 C76 40 90 56 82 80 C78 94 68 98 60 98 C52 98 42 94 38 80 C30 56 44 40 60 18 Z", "#ff6d00"));
         f.add(caminho("M60 42 C70 56 78 66 74 82 C72 92 66 96 60 96 C54 96 48 92 46 82 C42 66 50 56 60 42 Z", "#ffab00"));
@@ -426,7 +588,12 @@ public final class Ilustracoes {
 
     // Princesa
 
-    // Desenha a princesa com vestido rosa, cabelo dourado e coroa.
+    /**
+     * Adiciona as formas vetoriais da princesa (vestido, cabelo dourado e coroa)
+     * à lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void princesa(List<Node> f) {
         f.add(caminho("M42 32 C36 58 38 80 44 94 L76 94 C82 80 84 58 78 32 Z", "#f4c542"));
         f.add(caminho("M60 58 C48 70 34 96 26 114 L94 114 C86 96 72 70 60 58 Z", "#e84393"));
@@ -449,7 +616,11 @@ public final class Ilustracoes {
 
     // Tesouros
 
-    // Desenha uma bolsa de moedas com moedas douradas em volta.
+    /**
+     * Adiciona as formas vetoriais de uma bolsa de moedas à lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void bolsa(List<Node> f) {
         f.add(caminho("M48 44 L40 26 L60 36 L80 26 L72 44 Z", "#8d6e63"));
         f.add(caminho("M42 50 C18 70 22 106 60 106 C98 106 102 70 78 50 Z", "#8d6e63"));
@@ -462,7 +633,12 @@ public final class Ilustracoes {
         f.add(circulo(80, 108, 7, "#f4d35e"));
     }
 
-    // Desenha um baú de ouro com fechadura e brilhos.
+    /**
+     * Adiciona as formas vetoriais de um baú de ouro com fechadura e brilhos à
+     * lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void bau(List<Node> f) {
         f.add(caminho("M28 52 l3 -6 l3 6 l6 3 l-6 3 l-3 6 l-3 -6 l-6 -3 Z", "#fff59d"));
         f.add(retangulo(20, 60, 80, 42, 8, "#8d5a2b"));
@@ -476,7 +652,12 @@ public final class Ilustracoes {
         f.add(caminho("M96 24 l3 -6 l3 6 l6 3 l-6 3 l-3 6 l-3 -6 l-6 -3 Z", "#fff59d"));
     }
 
-    // Desenha uma gema lapidada azul com reflexos.
+    /**
+     * Adiciona as formas vetoriais de uma gema lapidada azul com reflexos à lista
+     * indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void gema(List<Node> f) {
         f.add(caminho("M34 46 L50 28 L70 28 L86 46 L60 100 Z", "#4fc3f7"));
         f.add(caminho("M34 46 L86 46 L60 100 Z", "#29b6f6"));
@@ -489,7 +670,11 @@ public final class Ilustracoes {
 
     // Armadilhas
 
-    // Desenha o piso de pedra com abertura escura e blocos a cair.
+    /**
+     * Adiciona as formas vetoriais da armadilha de chão falso à lista indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void chaoFalso(List<Node> f) {
         f.add(retangulo(6, 68, 108, 36, 6, "#6d5c4d"));
         f.add(linha("M6 86 L114 86 M30 68 L30 86 M66 68 L66 86 M96 68 L96 86 M18 86 L18 104 M84 86 L84 104",
@@ -501,7 +686,12 @@ public final class Ilustracoes {
         f.add(linha("M46 30 L46 24 M68 14 L68 8 M82 40 L82 34", "#c9bfe6", 2));
     }
 
-    // Desenha uma parede com orifícios e dardos em movimento.
+    /**
+     * Adiciona as formas vetoriais da armadilha de dardos envenenados à lista
+     * indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void dardos(List<Node> f) {
         f.add(retangulo(4, 14, 24, 92, 6, "#6d5c4d"));
         f.add(circulo(22, 36, 3.5, "#1a1a1a"));
@@ -517,7 +707,12 @@ public final class Ilustracoes {
 
     // Poções
 
-    // Desenha um frasco arredondado com líquido vermelho.
+    /**
+     * Adiciona as formas vetoriais de um frasco de poção vermelha à lista
+     * indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void pocaoPequena(List<Node> f) {
         f.add(retangulo(51, 14, 18, 11, 5, "#8d6e63"));
         f.add(retangulo(53, 24, 14, 22, 4, "#cfe8ef"));
@@ -528,7 +723,12 @@ public final class Ilustracoes {
         f.add(elipse(47, 64, 5, 10, "#ffffff"));
     }
 
-    // Desenha um frasco com líquido dourado e brilhos mágicos.
+    /**
+     * Adiciona as formas vetoriais de um elixir dourado com brilhos à lista
+     * indicada.
+     *
+     * @param f lista de nós gráficos de destino
+     */
     private static void elixir(List<Node> f) {
         f.add(retangulo(51, 14, 18, 11, 5, "#5d4037"));
         f.add(retangulo(53, 24, 14, 22, 4, "#e3f2fd"));

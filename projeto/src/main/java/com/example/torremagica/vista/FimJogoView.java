@@ -18,12 +18,30 @@ import javafx.scene.layout.VBox;
 
 import static com.example.torremagica.vista.Estilos.OURO;
 
-// Sobreposição de resumo final (vitória ou derrota), estatísticas, ranking e ações de saída/reinício.
+/**
+ * Sobreposição JavaFX apresentada no final da partida (vitória ou derrota),
+ * exibindo o desfecho, métricas principais, estatísticas da corrida, posição no
+ * ranking, eventual aviso de erro de persistência e ações para inspecionar o
+ * tabuleiro, regressar ao menu principal ou iniciar uma nova partida.
+ */
 public final class FimJogoView extends StackPane {
 
     private final StackPane raiz;
 
-    // Constrói o painel de resumo final de acordo com o resultado da partida.
+    /**
+     * Constrói o painel de resumo final de acordo com o resultado da partida,
+     * os dados do ranking e as ações de continuação fornecidas.
+     *
+     * @param raiz           contentor {@link StackPane} principal onde a vista será sobreposta
+     * @param partida        partida concluída cujo estado e estatísticas são apresentados
+     * @param gestor         gestor de pontuação utilizado para consultar a pontuação máxima
+     * @param posicaoRanking posição obtida no ranking (baseada em {@code 1}), ou valor
+     *                       não positivo se não entrou na tabela
+     * @param erroGravacao   mensagem de erro caso a gravação do ranking tenha falhado,
+     *                       ou {@code null} se não houve erro
+     * @param aoNovaPartida  ação executada ao iniciar uma nova partida após fechar a vista
+     * @param aoMenu         ação executada ao regressar ao menu principal após fechar a vista
+     */
     private FimJogoView(StackPane raiz, PartidaJogo partida, GestorPontuacao gestor, int posicaoRanking,
                         String erroGravacao, Runnable aoNovaPartida, Runnable aoMenu) {
         this.raiz = raiz;
@@ -131,7 +149,18 @@ public final class FimJogoView extends StackPane {
         });
     }
 
-    // Adiciona o ecrã final ao painel raiz e foca-o para receber atalhos de teclado.
+    /**
+     * Cria e apresenta a vista final sobre o painel {@code raiz}, atribuindo-lhe
+     * o foco de teclado para suportar atalhos como {@link KeyCode#ESCAPE}.
+     *
+     * @param raiz           contentor {@link StackPane} principal
+     * @param partida        partida terminada a resumir
+     * @param gestor         gestor de pontuação para consulta do recorde
+     * @param posicaoRanking posição alcançada no ranking (ou valor não positivo se fora do top)
+     * @param erroGravacao   mensagem de erro ao persistir o ranking, ou {@code null}
+     * @param aoNovaPartida  ação a executar ao escolher nova partida
+     * @param aoMenu         ação a executar ao escolher menu principal
+     */
     public static void mostrar(StackPane raiz, PartidaJogo partida, GestorPontuacao gestor, int posicaoRanking,
                                String erroGravacao, Runnable aoNovaPartida, Runnable aoMenu) {
         FimJogoView fim = new FimJogoView(raiz, partida, gestor, posicaoRanking, erroGravacao,
@@ -140,7 +169,12 @@ public final class FimJogoView extends StackPane {
         fim.requestFocus();
     }
 
-    // Remove esta vista da raiz e executa a callback indicada, se existir.
+    /**
+     * Remove esta sobreposição do painel raiz e executa a ação {@code depois},
+     * caso não seja {@code null}.
+     *
+     * @param depois callback a executar após remover a vista (pode ser {@code null})
+     */
     private void fechar(Runnable depois) {
         raiz.getChildren().remove(this);
         if (depois != null) {
@@ -148,7 +182,15 @@ public final class FimJogoView extends StackPane {
         }
     }
 
-    // Cria um cartão numérico estilizado para métricas da partida.
+    /**
+     * Cria um cartão visual compacto com título e valor em destaque para métricas
+     * da partida.
+     *
+     * @param titulo rótulo superior do cartão
+     * @param valor  valor principal apresentado em destaque
+     * @param cor    cor aplicada ao texto do valor
+     * @return contentor {@link VBox} estilizado representando o cartão
+     */
     private VBox cartao(String titulo, String valor, String cor) {
         Label t = new Label(titulo);
         Estilos.texto(t, Estilos.TEXTO_SECUNDARIO, 11, true);
