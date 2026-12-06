@@ -286,7 +286,7 @@ public class PartidaJogo {
 
     /**
      * Atualiza os contadores estatísticos de fugas, monstros derrotados e derrota
-     * do chefe Troll da Ponte com base no resultado da carta.
+     * do chefe Troll com base no resultado da carta.
      *
      * @param resultado resultado produzido pela resolução da carta atual
      */
@@ -697,7 +697,7 @@ public class PartidaJogo {
     }
 
     /**
-     * Indica se o chefe Troll da Ponte já foi derrotado nesta partida.
+     * Indica se o chefe Troll já foi derrotado nesta partida.
      *
      * @return {@code true} se o Troll foi derrotado, {@code false} caso contrário
      */
@@ -706,7 +706,7 @@ public class PartidaJogo {
     }
 
     /**
-     * Devolve o número do andar onde se encontra o Troll da Ponte.
+     * Devolve o número do andar onde se encontra o Troll.
      *
      * @return andar do Troll ({@value Baralho#ANDAR_TROLL})
      */
