@@ -5,9 +5,9 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.example</groupId>
-    <artifactId>TorreMagica100</artifactId>
+    <artifactId>TorreMagica</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>TorreMagica100</name>
+    <name>TorreMagica</name>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
@@ -75,4 +75,4 @@
             </plugin>
         </plugins>
     </build>
-</project>
+</project>
