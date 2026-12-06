@@ -288,7 +288,7 @@ public final class RegrasView extends StackPane {
      */
     private Node paginaObjetivo() {
         Label texto = texto("A princesa está presa no andar " + PartidaJogo.TOTAL_ANDARES + ", guardada pelo "
-                + "Dragão Ancião. Começas como Aprendiz: sobe a torre, junta pontos, compra heróis nos "
+                + "Dragão. Começas como Aprendiz: sobe a torre, junta pontos, compra heróis nos "
                 + "acampamentos, vence o Troll da Ponte no andar " + Baralho.ANDAR_TROLL
                 + ", derrota o dragão e salva a princesa!", 15);
         HBox objetivo = new HBox(14, Ilustracoes.heroi(TipoHeroi.APRENDIZ, 76), texto, Ilustracoes.princesa(70), Ilustracoes.dragao(76));
@@ -495,7 +495,7 @@ public final class RegrasView extends StackPane {
         VBox pontuacao = bloco("★ Pontuação", "Os pontos são multiplicados pela dificuldade e pela zona. "
                 + "Gastar na loja não baixa a pontuação. No topo ganhas 10 pontos por cada ponto de vida. "
                 + "A pontuação máxima e o Top 5 ficam guardados.", "#f4d35e1f", "#f4d35e66");
-        VBox vitoria = bloco("✔ Vitória", "Derrotas o Dragão Ancião no último andar e salvas a princesa.",
+        VBox vitoria = bloco("✔ Vitória", "Derrotas o Dragão no último andar e salvas a princesa.",
                 "#4caf5026", "#6ee7a866");
         VBox derrota = bloco("✘ Derrota", "Ficas sem vida e já não tens vidas para renascer.", "#e5393526", "#ff6b6b66");
         pontuacao.setMaxHeight(Double.MAX_VALUE);
