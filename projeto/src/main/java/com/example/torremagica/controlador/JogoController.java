@@ -163,10 +163,10 @@ public class JogoController {
                 mostrarMensagem("Andar " + partida.getAndarAtual() + ": " + carta.getNome()
                         + "! Primeiro escolhe o que fazer.", TipoMensagem.AVISO);
             } else if (partida.getAndarAtual() == partida.getTotalAndares()) {
-                mostrarMensagem("Último andar: o Dragão Ancião acordou! Derrota-o para salvares a princesa!",
+                mostrarMensagem("Último andar: o Dragão acordou! Derrota-o para salvares a princesa!",
                         TipoMensagem.AVISO);
             } else if (partida.getAndarAtual() == partida.getAndarDoTroll() && !partida.isTrollDerrotado()) {
-                mostrarMensagem("O Troll da Ponte bloqueia o caminho! Não se pode fugir dele.",
+                mostrarMensagem("O Troll bloqueia o caminho! Não se pode fugir dele.",
                         TipoMensagem.AVISO);
             } else {
                 mostrarMensagem("Andar " + partida.getAndarAtual() + ": " + carta.getNome()
