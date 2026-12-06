@@ -20,17 +20,17 @@ import java.util.Random;
 /**
  * Responsável pela geração das cartas da torre de acordo com o andar atual,
  * a {@link ZonaTorre} correspondente e a {@link Dificuldade} selecionada.
- * Trata encontros especiais (como o Troll da Ponte e o Dragão Ancião), ajusta
+ * Trata encontros especiais (como o Troll e o Dragão), ajusta
  * parâmetros de dificuldade/dano e mantém um histórico recente para reduzir
  * repetições consecutivas de cartas comuns.
  */
 public class Baralho {
 
     /** Nome do chefe final localizado no último andar da torre. */
-    public static final String NOME_DRAGAO = "Dragão Ancião";
+    public static final String NOME_DRAGAO = "Dragão";
 
     /** Nome do chefe intermédio que bloqueia a passagem até ser derrotado. */
-    public static final String NOME_TROLL = "Troll da Ponte";
+    public static final String NOME_TROLL = "Troll";
 
     /** Número do andar onde aparece o {@link #NOME_TROLL}. */
     public static final int ANDAR_TROLL = 25;
@@ -75,7 +75,7 @@ public class Baralho {
      * chefe, a zona da torre e o histórico de cartas sorteadas recentemente.
      *
      * @param andar          andar atual da torre (entre {@code 1} e {@link PartidaJogo#TOTAL_ANDARES})
-     * @param trollDerrotado {@code true} se o Troll da Ponte já tiver sido derrotado,
+     * @param trollDerrotado {@code true} se o Troll já tiver sido derrotado,
      *                       {@code false} caso contrário
      * @return instância concreta de {@link Carta} para o andar
      * @throws IllegalArgumentException se o andar for inválido ou corresponder a um andar de acampamento
