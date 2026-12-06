@@ -7,20 +7,20 @@ package com.example.torremagica.modelo;
  */
 public enum ZonaTorre {
 
-    // Zonas de 10 andares, do início na base até ao topo com o Dragão Ancião.
+    // Zonas de 10 andares, do início na base até ao topo com o Dragão.
     /** Primeira zona da torre, na base da subida. */
     MASMORRAS("Masmorras", 0, 1.0, 32, 1.0),
 
     /** Segunda zona da torre, com maior multiplicador de pontos e ameaças. */
     BIBLIOTECA("Biblioteca Proibida", 0, 1.1, 35, 1.3),
 
-    /** Terceira zona da torre, onde se situa o encontro do Troll da Ponte. */
+    /** Terceira zona da torre, onde se situa o encontro do Troll. */
     PONTE("Ponte do Troll", 0, 1.2, 38, 1.6),
 
     /** Quarta zona da torre, com aumento de força nas ameaças e dano superior. */
     CRIPTA("Cripta Gelada", 1, 1.3, 41, 1.9),
 
-    /** Última zona da torre, que conduz ao topo e ao Dragão Ancião. */
+    /** Última zona da torre, que conduz ao topo e ao Dragão. */
     COVIL("Covil do Dragão", 1, 1.4, 44, 2.2);
 
     /** Quantidade de andares que compõem cada zona da torre. */
