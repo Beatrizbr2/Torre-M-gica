@@ -322,7 +322,7 @@ public final class RegrasView extends StackPane {
         grelha.setHgap(14);
         grelha.setVgap(14);
         grelha.getColumnConstraints().addAll(coluna(50), coluna(50));
-               grelha.add(carta(TipoCarta.MONSTRO, "Escolhe: LUTAR (dado ≥ força do monstro para vencer, ganhar "
+        grelha.add(carta(TipoCarta.MONSTRO, "Escolhe: LUTAR (dado ≥ força do monstro para vencer, ganhar "
                 + "pontos e subir; senão perdes vida e desces) ou FUGIR (desces um andar, mas não perdes vida)."), 0, 0);
         grelha.add(carta(TipoCarta.ARMADILHA, "Tira um valor igual ou maior que o valor de fuga para escapar "
                 + "e subir (+" + CartaArmadilha.PONTOS_FUGA + " pontos). Se falhares, perdes vida e desces um andar."), 1, 0);
