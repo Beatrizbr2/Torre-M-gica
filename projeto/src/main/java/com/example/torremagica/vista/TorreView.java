@@ -841,7 +841,7 @@ public final class TorreView extends Pane {
      * Ancião.
      *
      * @param carta carta a avaliar
-     * @return {@code true} se for a carta do Dragão Ancião, {@code false} caso
+     * @return {@code true} se for a carta do Dragão, {@code false} caso
      *         contrário
      */
     private boolean ehDragao(Carta carta) {
@@ -1058,7 +1058,7 @@ public final class TorreView extends Pane {
     }
 
     /**
-     * Anima o salto ofensivo do herói e o golpe contra o Dragão Ancião.
+     * Anima o salto ofensivo do herói e o golpe contra o Dragão.
      *
      * @return animação de ataque bem-sucedido ao dragão
      */
@@ -1072,7 +1072,7 @@ public final class TorreView extends Pane {
     }
 
     /**
-     * Lança uma chama do Dragão Ancião em direção ao herói e anima o impacto
+     * Lança uma chama do Dragão em direção ao herói e anima o impacto
      * quando o ataque final falha.
      *
      * @return animação de labareda do dragão sobre o herói
@@ -1101,11 +1101,11 @@ public final class TorreView extends Pane {
     }
 
     /**
-     * Anima a corrida de fuga do herói e um eventual golpe do monstro caso
-     * tenha sofrido dano durante a fuga.
+     * Anima a corrida de fuga do herói. Desde que fugir deixou de tirar vida,
+     * o herói foge sempre sem ser apanhado.
      *
-     * @param apanhado {@code true} se o herói perdeu vida ao fugir, {@code false}
-     *                 caso contrário
+     * @param apanhado {@code true} se o herói perdeu vida ao fugir; com as regras
+     *                 atuais é sempre {@code false}
      * @return animação da fuga
      */
     private Animation fuga(boolean apanhado) {
