@@ -67,7 +67,7 @@ public final class Ilustracoes {
             case "Esqueleto" -> esqueleto(f);
             case "Orc Guardião" -> orc(f);
             case "Feiticeiro Sombrio" -> feiticeiro(f);
-            case "Dragão Ancião" -> dragao(f);
+            case "Dragão" -> dragao(f);
             case "Bolsa de Moedas" -> bolsa(f);
             case "Baú de Ouro" -> bau(f);
             case "Gema Preciosa" -> gema(f);
@@ -309,7 +309,7 @@ public final class Ilustracoes {
     }
 
     /**
-     * Adiciona as formas vetoriais do Dragão Ancião (asas, cauda, corpo e
+     * Adiciona as formas vetoriais do Dragão (asas, cauda, corpo e
      * cabeça) à lista indicada.
      *
      * @param f lista de nós gráficos de destino
